@@ -16,10 +16,30 @@ import yfinance as yf
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+import importlib
+
+
+def _fresh(mod):
+    """Streamlit Cloud بيعيد تشغيل الملف الرئيسي بعد الرفع لكن بيسيب الملفات المساعدة القديمة في الذاكرة.
+    لو الملف اتغير على الديسك نعيد تحميله — فمش محتاج Reboot بعد كل رفع."""
+    try:
+        mt = os.path.getmtime(mod.__file__)
+        if getattr(mod, "_egx_mtime", None) != mt:  # أول مرة في العملية (أو الملف اتغير) => تحميل جديد
+            mod = importlib.reload(mod)
+        mod._egx_mtime = mt
+    except Exception:
+        pass
+    return mod
+
+
 import egx_core as core
+core = _fresh(core)            # لازم قبل egx_schools لأنه بيستخدم ثوابت core وقت الاستيراد
 import egx_schools as schools
+schools = _fresh(schools)
 import egx_theme as theme
+theme = _fresh(theme)
 import egx_ui as ui
+ui = _fresh(ui)
 from egx_schools import (
     run_simple_backtest, analyze_candlestick_patterns, analyze_support_resistance, compute_gann_simple,
     extract_zigzag_pivots, analyze_smc_ict, analyze_wyckoff_vsa, analyze_cpr_and_vp,
@@ -50,6 +70,8 @@ st.markdown(ui.UI_CSS, unsafe_allow_html=True)
 
 def _toggle_theme():
     st.session_state["theme_mode"] = "light" if st.session_state.get("theme_mode") == "dark" else "dark"
+    _save_settings()
+    _save_settings()
 
 
 # ==========================================
@@ -206,7 +228,8 @@ def get_friendly_stock_name(sym: str, fallback_desc: str = "") -> str:
 # قارئ مستندات ثاندر المدمج (PDF / Excel / CSV)
 # ==========================================
 try:
-    from thndr_parser import parse_thndr_files
+    import thndr_parser as _tp
+    parse_thndr_files = _fresh(_tp).parse_thndr_files
 except ImportError:
     _ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
@@ -1337,6 +1360,82 @@ def _save_watchlist(wl):
         pass
 watchlist = _load_watchlist()
 st.session_state["watchlist"] = watchlist
+
+# ===== Settings persistence (V11.5) =====
+SETTINGS_FILE = "settings_cache.json"
+_DEFAULTS = {
+    "cfg_capital": 100000, "cfg_risk_pct": 1.5, "cfg_min_turnover": 0.5,
+    "cfg_fee_pct": 0.175, "cfg_fee_fixed": 3.0, "cfg_min_score": 45,
+    "cfg_alert_buf": 2.5, "cfg_only_leaders": False, "cfg_tg_port": True,
+    "cfg_tg_whales": False, "cfg_live_auto": False, "profile_name": "",
+    "tg_token_val": "", "tg_chat_val": "", "sb_url_val": "", "sb_key_val": "",
+    "theme_mode": "dark",
+}
+def _load_settings():
+    try:
+        if os.path.exists(SETTINGS_FILE):
+            data = json.load(open(SETTINGS_FILE, encoding="utf-8"))
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if k not in st.session_state:
+                        st.session_state[k] = v
+    except Exception:
+        pass
+    for k, v in _DEFAULTS.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+def _save_settings():
+    data = {}
+    for k in _DEFAULTS:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    for k in ["tg_token_val", "tg_chat_val", "sb_url_val", "sb_key_val", "theme_mode", "profile_name"]:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    try:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+_load_settings()
+
+# ===== Settings persistence (V11.5) =====
+SETTINGS_FILE = "settings_cache.json"
+_DEFAULTS = {
+    "cfg_capital": 100000, "cfg_risk_pct": 1.5, "cfg_min_turnover": 0.5,
+    "cfg_fee_pct": 0.175, "cfg_fee_fixed": 3.0, "cfg_min_score": 45,
+    "cfg_alert_buf": 2.5, "cfg_only_leaders": False, "cfg_tg_port": True,
+    "cfg_tg_whales": False, "cfg_live_auto": False, "profile_name": "",
+    "tg_token_val": "", "tg_chat_val": "", "sb_url_val": "", "sb_key_val": "",
+    "theme_mode": st.session_state.get("theme_mode", "dark"),
+}
+def _load_settings():
+    try:
+        if os.path.exists(SETTINGS_FILE):
+            data = json.load(open(SETTINGS_FILE, encoding="utf-8"))
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if k not in st.session_state:
+                        st.session_state[k] = v
+    except Exception:
+        pass
+    for k, v in _DEFAULTS.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+def _save_settings():
+    data = {}
+    for k in _DEFAULTS:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    for k in ["tg_token_val", "tg_chat_val", "sb_url_val", "sb_key_val", "theme_mode", "profile_name"]:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    try:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+_load_settings()
 
 
 session_info = get_egx_session_metrics()
@@ -2931,6 +3030,14 @@ alter table tg_alerts_log disable row level security;
         st.caption(f"مثال: صفقة 10,000 ج ذهاب وعودة = {core.round_trip_fees(10000, 10000, fee_rate, fee_fixed):,.1f} ج رسوم")
         st.session_state["cfg_min_score"] = st.slider("🎯 الحد الأدنى للسكور في جدول الرادار:", 0, 100, min_score, 5)
         st.session_state["cfg_alert_buf"] = st.slider("🔔 حساسية تنبيه قرب الوقف/الهدف (%):", 0.5, 8.0, alert_buffer_pct, 0.5)
+        if st.button("💾 حفظ الإعدادات (دائم)", width="stretch"):
+            _save_settings()
+            st.success("✅ تم حفظ الإعدادات (لن تُفقد عند Refresh).")
+            st.rerun()
+        if st.button("💾 حفظ الإعدادات (دائم)", width="stretch"):
+            _save_settings()
+            st.success("✅ تم حفظ الإعدادات (لن تُفقد عند Refresh).")
+            st.rerun()
 
 # ===== واجهة إدارة قائمة المراقبة (Watchlist UI) — جوه محفظتي =====
 if VIEW == "portfolio":

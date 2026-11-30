@@ -1,0 +1,37 @@
+# ===== Settings persistence (V11.5) =====
+SETTINGS_FILE = "settings_cache.json"
+_DEFAULTS = {
+    "cfg_capital": 100000, "cfg_risk_pct": 1.5, "cfg_min_turnover": 0.5,
+    "cfg_fee_pct": 0.175, "cfg_fee_fixed": 3.0, "cfg_min_score": 45,
+    "cfg_alert_buf": 2.5, "cfg_only_leaders": False, "cfg_tg_port": True,
+    "cfg_tg_whales": False, "cfg_live_auto": False, "profile_name": "",
+    "tg_token_val": "", "tg_chat_val": "", "sb_url_val": "", "sb_key_val": "",
+    "theme_mode": "dark",
+}
+def _load_settings():
+    try:
+        if os.path.exists(SETTINGS_FILE):
+            data = json.load(open(SETTINGS_FILE, encoding="utf-8"))
+            if isinstance(data, dict):
+                for k, v in data.items():
+                    if k not in st.session_state:
+                        st.session_state[k] = v
+    except Exception:
+        pass
+    for k, v in _DEFAULTS.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+def _save_settings():
+    data = {}
+    for k in _DEFAULTS:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    for k in ["tg_token_val", "tg_chat_val", "sb_url_val", "sb_key_val", "theme_mode", "profile_name"]:
+        if k in st.session_state:
+            data[k] = st.session_state[k]
+    try:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+_load_settings()
