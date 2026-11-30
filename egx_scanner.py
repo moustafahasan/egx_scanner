@@ -3030,7 +3030,7 @@ alter table tg_alerts_log disable row level security;
         st.caption(f"مثال: صفقة 10,000 ج ذهاب وعودة = {core.round_trip_fees(10000, 10000, fee_rate, fee_fixed):,.1f} ج رسوم")
         st.session_state["cfg_min_score"] = st.slider("🎯 الحد الأدنى للسكور في جدول الرادار:", 0, 100, min_score, 5)
         st.session_state["cfg_alert_buf"] = st.slider("🔔 حساسية تنبيه قرب الوقف/الهدف (%):", 0.5, 8.0, alert_buffer_pct, 0.5)
-        if st.button("💾 حفظ الإعدادات (دائم)", width="stretch"):
+        if st.button("💾 حفظ الإعدادات (دائم)", key="save_settings_btn", width="stretch"):
             _save_settings()
             st.success("✅ تم حفظ الإعدادات (لن تُفقد عند Refresh).")
             st.rerun()
