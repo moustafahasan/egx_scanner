@@ -77,18 +77,19 @@ def opp_card(r: dict, rank: int = 0, in_portfolio: bool = False) -> str:
     """كارت فرصة: الهيدر + حلقة السكور + مكونات السكور + سلم الأسعار."""
     sym, name = escape(str(r["الرمز"])), escape(str(r["اسم الشركة"]))
     ch = float(r.get("التغير %") or 0)
+    price = float(r.get("الإغلاق") or 0)
     tags = [t.strip() for t in str(r.get("التشخيص الفني", "")).split("|") if t.strip()][:3]
     chips = "".join(f'<span class="chip">{escape(t)}</span>' for t in tags) or '<span class="chip">حركة هادئة</span>'
     medal = ["👑", "🔥", "⚡"][rank] if rank < 3 else ""
     owned = '<span class="own">💼 في محفظتك</span>' if in_portfolio else ""
     return f"""<div class="opp {'opp-top' if rank == 0 else ''}">
   <div class="opp-h"><div><div class="opp-sym">{medal} {sym}</div><div class="opp-name">{name}</div></div>
-    <div class="opp-ch mono {'t-up' if ch >= 0 else 't-down'}">{ch:+.2f}%</div></div>
+    <div class="opp-pr mono"><span class="opp-price">{price:,.4f}</span><span class="opp-ch {'t-up' if ch >= 0 else 't-down'}">{ch:+.2f}%</span></div></div>
   <div class="opp-mid">{score_ring(r.get('السكور', 0))}<div class="opp-parts">{_parts_bars(r.get('score_parts'))}</div></div>
   <div class="chips">{chips}{owned}</div>
   <div class="lad mono">
+    <div><span>⚡ سعر</span><b>{r['الإغلاق']}</b></div>
     <div><span class="t-up">🎯 TP1</span><b>{r['TP1']}</b></div>
-    <div><span>⚡ دخول</span><b>{r['الإغلاق']}</b></div>
     <div><span class="t-down">🛑 وقف</span><b>{r['الوقف (2xATR)']}</b></div>
   </div>
   <div class="opp-f"><span>{escape(str(r.get('الرأي اللحظي', '')))}</span><span class="mono">{int(r.get('الأسهم') or 0):,} سهم • صافي {float(r.get('صافي TP1') or 0):,.0f}</span></div>
@@ -198,6 +199,8 @@ div[data-testid="stSegmentedControl"] button, div[data-testid="stButtonGroup"] b
 .opp-h{display:flex;justify-content:space-between;align-items:flex-start}
 .opp-sym{font-size:24px;font-weight:900;line-height:1.1}.opp-name{color:var(--muted);font-size:13px;margin-top:2px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opp-ch{font-size:18px;font-weight:700}
+.opp-pr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.opp-price{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--text)}
 .opp-mid{display:flex;align-items:center;gap:14px;margin:12px 0 8px}
 .ring{flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--border) 0)}
 .ring b{width:76%;height:76%;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:24px;font-weight:700}
