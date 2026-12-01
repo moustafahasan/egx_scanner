@@ -40,6 +40,7 @@ import egx_theme as theme
 theme = _fresh(theme)
 import egx_ui as ui
 ui = _fresh(ui)
+import course_strategy as cs
 from egx_schools import (
     run_simple_backtest, analyze_candlestick_patterns, analyze_support_resistance, compute_gann_simple,
     extract_zigzag_pivots, analyze_smc_ict, analyze_wyckoff_vsa, analyze_cpr_and_vp,
@@ -2324,6 +2325,35 @@ if VIEW == "lab":
             </div>
         </div>
         """, unsafe_allow_html=True)
+
+        # ===== Course Strategy (V11.5) =====
+        with st.expander("📚 Course Strategy (V11.5) — Entry 1/2/3/4 + Spring", expanded=False):
+            try:
+                if _lab_df.empty or len(_lab_df) < 30:
+                    st.info("ℹ️ البيانات التاريخية غير كافية.")
+                else:
+                    _cs = cs.course_strategy_summary(_lab_df, selected_data)
+                    st.markdown("**Verdict:** %s (Score: %d/100)" % (_cs["verdict"], _cs["score"]))
+                    if _cs["signals"]:
+                        for name, sig in _cs["signals"]:
+                            st.success("✅ %s: %s (Entry: %s, SL: %s, TP: %s)" % (name, sig["reason"], sig.get("entry"), sig.get("sl"), sig.get("tp")))
+                    else:
+                        st.info(_cs["verdict"])
+                    # Show all 4 strategies
+                    st.markdown("##### تفاصيل الاستراتيجيات")
+                    _e1 = cs.entry_from_support(_lab_df)
+                    _e2 = cs.entry_from_correction(_lab_df)
+                    _e3 = cs.entry_from_breakout(_lab_df)
+                    _e4 = cs.entry_from_spring(_lab_df)
+                    _rows = [
+                        {"الاستراتيجية": "Entry 1 (دعم/انعكاس)", "الإشارة": "✅" if _e1["signal"] else "❌", "السبب": _e1["reason"], "Entry": _e1.get("entry"), "SL": _e1.get("sl"), "TP": _e1.get("tp")},
+                        {"الاستراتيجية": "Entry 2 (تصحيح+Fib50%)", "الإشارة": "✅" if _e2["signal"] else "❌", "السبب": _e2["reason"], "Entry": _e2.get("entry"), "SL": _e2.get("sl"), "TP": _e2.get("tp")},
+                        {"الاستراتيجية": "Entry 3 (اختراق+إعادة اختبار)", "الإشارة": "✅" if _e3["signal"] else "❌", "السبب": _e3["reason"], "Entry": _e3.get("entry"), "SL": _e3.get("sl"), "TP": _e3.get("tp")},
+                        {"الاستراتيجية": "Entry 4 (Spring)", "الإشارة": "✅" if _e4["signal"] else "❌", "السبب": _e4["reason"], "Entry": _e4.get("entry"), "SL": _e4.get("sl"), "TP": _e4.get("tp")},
+                    ]
+                    st.dataframe(pd.DataFrame(_rows), width="stretch", hide_index=True)
+            except Exception as _e:
+                st.caption("Course strategy error: %s" % _e)
 
         t_conf, t_flow, t_smc, t_wyk, t_cpr, t_candle, t_sr, t_tech, t_fund, t_gann, t_exp, t_news, t_bt, t_upload = st.tabs([
             "🧭 الإجماع",
