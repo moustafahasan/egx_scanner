@@ -41,6 +41,8 @@ theme = _fresh(theme)
 import egx_ui as ui
 ui = _fresh(ui)
 import course_strategy as cs
+import egx_history as egxh
+import egx_mubasher as egxmb
 from egx_schools import (
     run_simple_backtest, analyze_candlestick_patterns, analyze_support_resistance, compute_gann_simple,
     extract_zigzag_pivots, analyze_smc_ict, analyze_wyckoff_vsa, analyze_cpr_and_vp,
@@ -1112,6 +1114,14 @@ def score_stock_from_tv(q: dict, market_median_perf1m: float, capital: float, ri
     risk_amount = capital * (risk_pct / 100.0)
     shares = int(risk_amount // risk_per_share) if risk_per_share > 0 else 0
     position_value = shares * entry
+    # V11.5: سقف سيولة — المركز ما يتعداش 5% من متوسط القيمة المتداولة اليومية للسهم
+    _avg_daily_val = float(q.get("avg_vol30") or q.get("avg_vol10") or 0.0) * close
+    _liq_cap = 0.05 * _avg_daily_val
+    liq_capped = False
+    if _liq_cap > 0 and position_value > _liq_cap:
+        shares = max(1, int(_liq_cap // entry))
+        position_value = shares * entry
+        liq_capped = True
     net_profit_tp1 = (shares * (tp1 - entry)) - core.round_trip_fees(position_value, shares * tp1, fee_rate, fee_fixed)
 
     return {
@@ -1136,6 +1146,7 @@ def score_stock_from_tv(q: dict, market_median_perf1m: float, capital: float, ri
         "الأسهم": shares,
         "قيمة الصفقة": round(position_value, 0),
         "صافي TP1": round(net_profit_tp1, 0),
+        "محدود بالسيولة": "⚠️ المركز اتحدد بـ5% من متوسط التداول اليومي (سيولة السهم مش بتكفي الحجم الكامل)" if liq_capped else "",
         "التشخيص الفني": " | ".join(tags) if tags else "حركة عرضية / تجميع هادئ",
         "score_parts": {
             "الاتجاه اليومي (30)": pts_trend,
@@ -1151,18 +1162,59 @@ def score_stock_from_tv(q: dict, market_median_perf1m: float, capital: float, ri
 
 @st.cache_data(ttl=1800, show_spinner=False)
 def fetch_single_stock_history(ticker: str) -> pd.DataFrame:
-    try:
-        df = yf.download(ticker, period="2y", interval="1d", progress=False, auto_adjust=True)
-        if df is None or df.empty:
+    """V11.5: التاريخ اليومي من مباشر (مصدر أولي يغطي كل أسهم البورصة) —
+    ولو الرمز غير متاح هناك أو الشبكة فشلت، fallback تلقائي لـ Yahoo Finance."""
+    df = pd.DataFrame()
+    sym = egxh.normalize_symbol(ticker)
+    if egxh.is_egx_symbol(sym):
+        try:
+            df = egxh.fetch_ohlcv(sym)
+        except Exception:
+            df = pd.DataFrame()
+    if df.empty:
+        try:
+            df = yf.download(ticker, period="2y", interval="1d", progress=False, auto_adjust=True)
+            if df is not None and not df.empty:
+                if isinstance(df.columns, pd.MultiIndex):
+                    df.columns = df.columns.get_level_values(0)
+                df = df.dropna(subset=["Close", "High", "Low", "Open", "Volume"])
+            else:
+                df = pd.DataFrame()
+        except Exception:
             return pd.DataFrame()
-        if isinstance(df.columns, pd.MultiIndex):
-            df.columns = df.columns.get_level_values(0)
-        df = df.dropna(subset=["Close", "High", "Low", "Open", "Volume"])
-        if df.empty:
-            return pd.DataFrame()
-        return schools.add_indicators(df)  # EMA20/50/200 + VolSMA20 + ATR14
-    except Exception:
+    if df.empty:
         return pd.DataFrame()
+    return schools.add_indicators(df)  # EMA20/50/200 + VolSMA20 + ATR14
+
+
+# ==========================================
+# V11.5: تكامل مباشر — أساسيات ربعية + أخبار (كاش لكل مصدر)
+# ==========================================
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_mubasher_stock_page(symbol: str) -> dict:
+    """حالة صفحة السهم في مباشر (الأساسيات + الأخبار مع بعض) — كاش ساعة."""
+    try:
+        return egxmb.get_stock_page_state(symbol) or {}
+    except Exception:
+        return {}
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_mubasher_fundamentals(symbol: str) -> dict:
+    fund = egxmb.extract_fundamentals(fetch_mubasher_stock_page(symbol))
+    if fund:
+        fund["metrics"] = egxmb.compute_fundamental_metrics(fund)
+    return fund
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def fetch_mubasher_stock_news(symbol: str) -> list:
+    return egxmb.extract_stock_news(fetch_mubasher_stock_page(symbol))
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def fetch_market_news(limit: int = 14) -> list:
+    return egxmb.fetch_market_news(limit=limit)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -1270,8 +1322,32 @@ POS_WORDS = ["نمو الأرباح", "ارتفاع الأرباح", "قفزة",
 NEG_WORDS = ["خسائر", "تراجع", "هبوط", "إيقاف", "شطب", "غرامة", "مديونية", "عجز", "انخفاض", "تحقيق", "دعوى", "loss", "decline", "drop", "suspend", "fine"]
 
 @st.cache_data(ttl=1800, show_spinner=False)
+def _news_sentiment(title: str):
+    tl = title.lower()
+    p_h = sum(1 for w in POS_WORDS if w in tl)
+    n_h = sum(1 for w in NEG_WORDS if w in tl)
+    if p_h > n_h:
+        return "إيجابي 🟢", "badge-bull", 1
+    if n_h > p_h:
+        return "سلبي 🔴", "badge-bear", -1
+    return "محايد ⚪", "badge-warn", 0
+
+
 def fetch_stock_news(symbol_clean: str, company_name: str = "") -> list:
-    news_list = []
+    """V11.5: أخبار الشركة من مباشر (عربي+إنجليزي بمصادر تواريخ) أولاً،
+    ثم Google News RSS كإضافة — مع إزالة التكرار وتقييم مشاعر لكل عنوان."""
+    news_list, seen = [], set()
+    try:
+        for n in fetch_mubasher_stock_news(symbol_clean):
+            key = n["title"][:60].lower()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            lbl, bcls, sc = _news_sentiment(n["title"])
+            news_list.append({"title": n["title"], "source": f"مباشر ({n['date']})", "link": n["link"],
+                              "sentiment": lbl, "badge": bcls, "score": sc, "teaser": n.get("teaser", "")})
+    except Exception:
+        pass
     try:
         # V11.5: الأخبار العربي بتذكر اسم الشركة مش الرمز
         _q = f'"{company_name}" OR {symbol_clean} البورصة' if company_name else f"{symbol_clean} البورصة المصرية"
@@ -1282,22 +1358,18 @@ def fetch_stock_news(symbol_clean: str, company_name: str = "") -> list:
             root = ET.fromstring(resp.read())
         for item in root.findall(".//item")[:10]:
             title = item.find("title").text if item.find("title") is not None else ""
+            key = title[:60].lower()
+            if not title or key in seen:
+                continue
+            seen.add(key)
             link = item.find("link").text if item.find("link") is not None else "#"
             pub_d = item.find("pubDate").text[:16] if item.find("pubDate") is not None else ""
-            if title:
-                tl = title.lower()
-                p_h = sum(1 for w in POS_WORDS if w in tl)
-                n_h = sum(1 for w in NEG_WORDS if w in tl)
-                if p_h > n_h:
-                    lbl, bcls, sc = "إيجابي 🟢", "badge-bull", 1
-                elif n_h > p_h:
-                    lbl, bcls, sc = "سلبي 🔴", "badge-bear", -1
-                else:
-                    lbl, bcls, sc = "محايد ⚪", "badge-warn", 0
-                news_list.append({"title": title, "source": f"Google News ({pub_d})", "link": link, "sentiment": lbl, "badge": bcls, "score": sc})
+            lbl, bcls, sc = _news_sentiment(title)
+            news_list.append({"title": title, "source": f"Google News ({pub_d})", "link": link,
+                              "sentiment": lbl, "badge": bcls, "score": sc, "teaser": ""})
     except Exception:
         pass
-    return news_list
+    return news_list[:12]
 
 # ==========================================
 # تحميل البيانات الحية والمحفظة السحابية
@@ -1791,11 +1863,15 @@ if VIEW == "command":
     _net_all = total_port_val - total_port_cost - total_port_fees
     _day_pnl = sum(p["الكمية"] * p["السعر الحالي"] * (p["تغير اليوم %"] / (100 + p["تغير اليوم %"])) for p in portfolio_rows if p["تغير اليوم %"] > -100)
     _risk_pct = total_open_risk / max(1.0, capital) * 100
-    k1, k2, k3, k4 = st.columns([1.35, 1, 1, 1])
+    _br = egxh.ema_breadth(raw_egx_tv_map)  # V11.5: اتساع فني من EMA المتوسطات
+    k1, k2, k3, k4, k5 = st.columns([1.3, 1, 0.95, 0.95, 1.05])
     k1.markdown(ui.mood_card(_mood, market_breadth_pct, market_vwap_breadth), unsafe_allow_html=True)
     k2.markdown(ui.kpi("🎯 فرص فوق السكور", f"{len(filtered_results)}", f"من {len(raw_egx_tv_map)} سهم • أقوى: {filtered_results[0]['الرمز'] if filtered_results else '—'}", "accent"), unsafe_allow_html=True)
     k3.markdown(ui.kpi("💼 محفظتي", f"{total_port_val:,.0f}", f"صافي <b class='{'t-up' if _net_all >= 0 else 't-down'}'>{_net_all:+,.0f}</b> • اليوم <b class='{'t-up' if _day_pnl >= 0 else 't-down'}'>{_day_pnl:+,.0f}</b>"), unsafe_allow_html=True)
     k4.markdown(ui.kpi("🛡️ مخاطرة مفتوحة", f"{_risk_pct:.1f}%", f"{total_open_risk:,.0f} ج.م لو كل الوقفات اتضربت", "gold" if _risk_pct < 6 else "down"), unsafe_allow_html=True)
+    k5.markdown(ui.kpi("📐 اتساع فني", f"{_br['above_ema50_pct']:.0f}% / {_br['above_ema200_pct']:.0f}%",
+                       f"فوق EMA50 / EMA200 • {_br['label']}",
+                       "accent" if _br["score"] >= 55 else ("down" if _br["score"] <= 45 else "gold")), unsafe_allow_html=True)
 
     hm_col, feed_col = st.columns([2.3, 1], gap="medium")
     with hm_col:
@@ -1821,6 +1897,22 @@ if VIEW == "command":
     with feed_col:
         st.markdown('<div class="sec-t">🐋 بث الحيتان والتنبيهات</div>', unsafe_allow_html=True)
         st.markdown('<div class="feed">' + ui.feed_html(ui.build_feed(active_alerts, filtered_results, sent_tg_log, watchlist_alerts)) + "</div>", unsafe_allow_html=True)
+
+    # V11.5: أخبار السوق من مباشر (API عام بدون تسجيل — كاش 15 دقيقة)
+    st.markdown('<div class="sec-t">📰 أخبار السوق (مباشر)</div>', unsafe_allow_html=True)
+    _mnews = fetch_market_news(8)
+    if _mnews:
+        _nc1, _nc2 = st.columns(2)
+        for _i, _n in enumerate(_mnews):
+            with (_nc1 if _i % 2 == 0 else _nc2):
+                st.markdown(f"""<div class="news-item" style="margin-bottom:6px;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:2px;">
+                        <span class="txt-muted" style="font-size:11px;">{_n['date']} • {_n.get('category') or 'مباشر'}{_n.get('stock_codes')[0] if _n.get('stock_codes') else ''}</span>
+                    </div>
+                    <a href="{_n['link']}" target="_blank" class="txt-white" style="text-decoration:none;font-size:13px;font-weight:700;">{_n['title']} ↗</a>
+                </div>""", unsafe_allow_html=True)
+    else:
+        st.caption("ℹ️ لا توجد أخبار سوق منشورة حالياً.")
 
     st.markdown('<div class="sec-t">💼 مراكزي — من الوقف (يمين) للهدف (شمال)</div>', unsafe_allow_html=True)
     st.markdown(ui.positions_html(portfolio_rows), unsafe_allow_html=True)
@@ -2306,6 +2398,7 @@ if VIEW == "lab":
             _lab_df = fetch_single_stock_history(selected_data["Ticker"])
 
         mtf_txt = schools.weekly_trend(_lab_df)  # V11.5: أسبوع البورصة بيقفل الخميس
+        _r52 = egxh.range_52w(_lab_df)  # V11.5: نطاق 52 أسبوع من تاريخ مباشر
 
         st.markdown(f"""
         <div class="stock-header-strip">
@@ -2313,8 +2406,8 @@ if VIEW == "lab":
                 <span class="txt-cyan" style="font-size:22px;font-weight:900;">{selected_symbol}</span>
                 <span class="txt-gold" style="font-size:17px;font-weight:800;margin-right:10px;">{selected_data['اسم الشركة']}</span>
                 <div style="font-size:13px;color:var(--muted);margin-top:3px;">{selected_data['التشخيص الفني']}</div>
-                <div style="font-size:11px;color:var(--down);margin-top:2px;">{("📡 <b>Live only</b> (TradingView) — التحليل التاريخي (SMC/Wyckoff/...) غير متوفر. استخدم التدفق اللحظي للقرار." if not _lab_df.shape[0] else "📊 <b>Live + History</b> (TradingView + Yahoo) — التحليل التاريخي متاح.")}</div>
-                <div style="font-size:11px;color:var(--muted);margin-top:2px;">📡 التدفق اللحظي: TradingView (100% EGX) | 📊 التاريخي: Yahoo Finance (محدود)</div>
+                <div style="font-size:11px;color:var(--down);margin-top:2px;">{("📡 <b>Live only</b> (TradingView) — التحليل التاريخي (SMC/Wyckoff/...) غير متوفر. استخدم التدفق اللحظي للقرار." if not _lab_df.shape[0] else "📊 <b>Live + History</b> (TradingView + Mubasher) — التحليل التاريخي متاح.")}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">📡 التدفق اللحظي: TradingView (100% EGX) | 📊 التاريخي: مباشر Mubasher (كل الأسهم) + Yahoo احتياطي</div>
                 <div style="font-size:12px;margin-top:4px;"><b>MTF:</b> {mtf_txt}</div>
             </div>
             <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
@@ -2322,6 +2415,7 @@ if VIEW == "lab":
                 <div><span class="txt-muted" style="font-size:12px;">السكور العام</span><div class="txt-cyan" style="font-size:18px;font-weight:900;">{selected_data['السكور']}/100</div></div>
                 <div><span class="txt-muted" style="font-size:12px;">الوقف المقترح</span><div class="txt-red" style="font-size:18px;font-weight:900;">{selected_data['الوقف (2xATR)']}</div></div>
                 <div><span class="txt-muted" style="font-size:12px;">الهدف الأول</span><div class="txt-green" style="font-size:18px;font-weight:900;">{selected_data['TP1']}</div></div>
+                {'<div><span class="txt-muted" style="font-size:12px;">نطاق 52 أسبوع</span><div class="txt-white" style="font-size:14px;font-weight:800;">' + f"{_r52['low']:,.2f} — {_r52['high']:,.2f}" + '</div><div style="width:130px;height:6px;background:var(--down);border-radius:999px;overflow:hidden;margin-top:4px;"><div style="width:' + f"{max(2, min(98, _r52['pos_pct'])):.0f}" + '%;height:100%;background:var(--up);"></div></div><div class="txt-muted" style="font-size:11px;margin-top:2px;">من القمة ' + f"{_r52['from_high_pct']:+.1f}%" + ' • من القاع ' + f"{_r52['from_low_pct']:+.1f}%" + '</div></div>' if _r52 else ''}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -2420,13 +2514,25 @@ if VIEW == "lab":
                 tot_vol = float(tv_r.get("volume") or 0.0)
                 clv_ratio = flow["clv_pct"] / 100.0
 
-                if (bid_sz + ask_sz) > 0:
-                    imb_auto = ((bid_sz - ask_sz) / (bid_sz + ask_sz)) * 100.0
+                if (bid_sz + ask_sz) > 0 or (float(tv_r.get("bid") or 0) > 0 and float(tv_r.get("ask") or 0) > 0):
+                    snap = egxh.depth_snapshot(tv_r.get("bid"), tv_r.get("ask"), bid_sz, ask_sz)
+                    imb_auto = snap["imbalance_pct"]
+                    bid_w = int(round(snap["bid_size"] / snap["total_size"] * 100)) if snap["total_size"] > 0 else 50
+                    bid_px, ask_px = snap["bid"], snap["ask"]
                     st.markdown(f"""
                     <div class="pro-card" style="border-right-color:var(--gold);">
-                        <h4 class="txt-gold" style="margin-top:0;">📖 عمق أفضل طلب وعرض (سحب تلقائي)</h4>
-                        <p class="txt-white">🟢 كمية الطلب (Bid Size): <b>{bid_sz:,.0f}</b> &nbsp;|&nbsp; 🔴 كمية العرض (Ask Size): <b>{ask_sz:,.0f}</b></p>
-                        <p class="txt-white" style="margin-bottom:0;"><b>نسبة التفوق اللحظي:</b> <span class="{'txt-green' if imb_auto>=0 else 'txt-red'}" style="font-size:18px;font-weight:900;">{imb_auto:+.1f}%</span></p>
+                        <h4 class="txt-gold" style="margin-top:0;">📖 عمق السعر — أفضل طلب وعرض (Top of Book)</h4>
+                        <p class="txt-white" style="margin-bottom:6px;">🟢 Bid: <b>{bid_px:,.2f}</b> (كمية: {snap['bid_size']:,.0f}) &nbsp;|&nbsp; 🔴 Ask: <b>{ask_px:,.2f}</b> (كمية: {snap['ask_size']:,.0f})</p>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:3px;">
+                            <span class="txt-green">طلب {bid_w}%</span><span class="txt-red">عرض {100 - bid_w}%</span>
+                        </div>
+                        <div style="display:flex;width:100%;height:10px;border-radius:999px;overflow:hidden;margin-bottom:8px;">
+                            <div style="width:{bid_w}%;background:var(--up);"></div>
+                            <div style="width:{100 - bid_w}%;background:var(--down);"></div>
+                        </div>
+                        <p class="txt-white" style="margin-bottom:4px;"><b>السبريد:</b> {snap['spread']:.3f} ({snap['spread_pct']:.2f}%) &nbsp;|&nbsp; <b>التفوق اللحظي:</b> <span class="{'txt-green' if imb_auto>=0 else 'txt-red'}" style="font-size:17px;font-weight:900;">{imb_auto:+.1f}%</span></p>
+                        <div style="background:var(--bg2);padding:8px 12px;border-radius:8px;margin-bottom:6px;"><b>الخلاصة:</b> {snap['verdict']}</div>
+                        <p class="txt-muted" style="font-size:11px;margin:0;">💡 دفتر الأوامر الكامل (مستويات متعددة) غير متاح عبر المصادر العامة حاليلاً — هذا أعماق أفضل طلب وعرض لحظياً من TradingView.</p>
                     </div>
                     """, unsafe_allow_html=True)
 
@@ -2695,6 +2801,74 @@ if VIEW == "lab":
                     else:
                         st.caption("ℹ️ لا توجد بيانات تقويم متاحة لهذا السهم.")
 
+            # V11.5: أساسيات مباشر — قوائم ربعية موثوقة لأسهم EGX (مصدر احتياطي/مكمّل لـ Yahoo)
+            mf = fetch_mubasher_fundamentals(selected_symbol) if t_fund.open else {}
+            if mf and mf.get("quarters"):
+                st.markdown("---")
+                st.markdown("##### 📊 الأساسيات — قوائم مباشر الربعية")
+                _m = mf.get("metrics") or {}
+                mk1, mk2, mk3, mk4, mk5, mk6 = st.columns(6)
+                mk1.metric("مكرر الربحية P/E", f"{mf['pe']:.1f}x" if mf.get("pe") else "—")
+                mk2.metric("مضاعف الدفترية P/B", f"{mf['pb']:.2f}x" if mf.get("pb") else "—")
+                mk3.metric("ROE (12 شهر)", f"{_m['roe_ttm_pct']:.1f}%" if _m.get("roe_ttm_pct") is not None else "—")
+                mk4.metric("ROA (12 شهر)", f"{_m['roa_ttm_pct']:.1f}%" if _m.get("roa_ttm_pct") is not None else "—")
+                mk5.metric("هامش صافي الربح", f"{_m['net_margin_pct']:.1f}%" if _m.get("net_margin_pct") is not None else "—")
+                mk6.metric("القطاع", mf.get("sector") or "—")
+
+                _q8 = mf["quarters"][:8][::-1] # الأقدم ← الأحدث
+                _qdf = pd.DataFrame({
+                    "الربع": [x.get("time") for x in _q8],
+                    "صافي الربح (مليون)": [x.get("net_income") for x in _q8],
+                    "الإيرادات (مليون)": [x.get("revenue") for x in _q8],
+                })
+                fig_q = go.Figure()
+                fig_q.add_bar(x=_qdf["الربع"], y=_qdf["صافي الربح (مليون)"], name="صافي الربح", marker_color=PAL["up"])
+                fig_q.add_bar(x=_qdf["الربع"], y=_qdf["الإيرادات (مليون)"], name="الإيرادات", marker_color=PAL.get("accent", "#38bdf8"))
+                fig_q.update_layout(height=330, template=TPL, margin=dict(l=10, r=10, t=30, b=10),
+                                    barmode="group", legend=dict(orientation="h", y=1.12),
+                                    xaxis_title=None, yaxis_title="مليون ج.م")
+                st.plotly_chart(fig_q, width="stretch", key="mubasher_quarters_chart", config={"displayModeBar": False})
+
+                _grow_rows = []
+                for _key, _lbl in (("revenue_growth_yoy_pct", "نمو الإيرادات (سنوي)"),
+                                   ("ni_growth_yoy_pct", "نمو صافي الربح (سنوي)"),
+                                   ("assets_growth_yoy_pct", "نمو الأصول (سنوي)"),
+                                   ("equity_growth_yoy_pct", "نمو حقوق الملكية (سنوي)")):
+                    if _m.get(_key) is not None:
+                        _grow_rows.append({"المؤشر": _lbl, "القيمة": f"{_m[_key]:+.1f}%"})
+                if _m.get("ocf_to_ni") is not None:
+                    _ocf_q = "✅ أرباح نقدية (التدفق التشغيلي >= الربح)" if _m["ocf_to_ni"] >= 1.0 else "⚠️ أرباح دفتريّة (التدفق التشغيلي < الربح)"
+                    _grow_rows.append({"المؤشر": "جودة الأرباح (OCF/NI — 12 شهر)", "القيمة": f"{_m['ocf_to_ni']:.2f}x — {_ocf_q}"})
+                if _grow_rows:
+                    st.dataframe(pd.DataFrame(_grow_rows), width="stretch", hide_index=True)
+                if mf.get("date_string"):
+                    st.caption(f"📅 {mf['date_string']} — المصدر: القوائم المالية المنشورة على مباشر")
+
+                # مقارنة بالقطاع (أعلى 4 من نفس القطاع بالسيولة) — أداء من تاريخ مباشر
+                _my_sector = get_sector(selected_symbol)
+                _peers = [s_ for s_, q_ in raw_egx_tv_map.items()
+                          if s_ != selected_symbol and get_sector(s_) == _my_sector and float(q_.get("turnover") or 0) > 0]
+                _peers = sorted(_peers, key=lambda s_: -float(raw_egx_tv_map[s_].get("turnover") or 0))[:4]
+                if _peers:
+                    st.markdown(f"##### 👥 مقارنة بالقطاع ({_my_sector or '—'})")
+                    _my1 = egxh.period_perf(_lab_df, 21)
+                    _my3 = egxh.period_perf(_lab_df, 63)
+                    _fmt = lambda v: f"{v:+.1f}%" if v is not None else "—"
+                    _prows = [{"السهم": f"⭐ {selected_symbol}", "الاسم": selected_data["اسم الشركة"],
+                               "السعر": selected_data["الإغلاق"], "شهر %": _fmt(_my1), "3 شهور %": _fmt(_my3)}]
+                    with st.spinner("جاري مقارنة الأقران..."):
+                        for p_ in _peers:
+                            try:
+                                _pdf = fetch_single_stock_history(f"{p_}.CA")
+                                _p1 = egxh.period_perf(_pdf, 21)
+                                _p3 = egxh.period_perf(_pdf, 63)
+                            except Exception:
+                                _p1 = _p3 = None
+                            _prows.append({"السهم": p_, "الاسم": raw_egx_tv_map[p_].get("name", ""),
+                                           "السعر": raw_egx_tv_map[p_].get("close"), "شهر %": _fmt(_p1), "3 شهور %": _fmt(_p3)})
+                    st.dataframe(pd.DataFrame(_prows), width="stretch", hide_index=True)
+                    st.caption("💡 المقارنة بالأداء فقط — التقييم (P/E) متاح للسهم المختار في الأعلى.")
+
         # 9) التحليل الزمني
         with t_gann:
             df_t = _lab_df
@@ -2754,6 +2928,7 @@ if VIEW == "lab":
                 st.info("ℹ️ لا توجد أخبار حديثة منشورة لهذا السهم حالياً.")
             else:
                 for n in news_items:
+                    _teaser = f'<div class="txt-muted" style="font-size:12px;margin-top:3px;">{n.get("teaser", "")[:160]}…</div>' if n.get("teaser") else ""
                     st.markdown(f"""
                     <div class="news-item">
                         <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
@@ -2761,6 +2936,7 @@ if VIEW == "lab":
                             <span class="txt-muted" style="font-size:12px;">{n['source']}</span>
                         </div>
                         <a href="{n['link']}" target="_blank" class="txt-white" style="text-decoration:none;font-weight:700;">{n['title']} ↗</a>
+                        {_teaser}
                     </div>
                     """, unsafe_allow_html=True)
 

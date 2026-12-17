@@ -93,6 +93,7 @@ def opp_card(r: dict, rank: int = 0, in_portfolio: bool = False) -> str:
     <div><span class="t-down">🛑 وقف</span><b>{r['الوقف (2xATR)']}</b></div>
   </div>
   <div class="opp-f"><span>{escape(str(r.get('الرأي اللحظي', '')))}</span><span class="mono">{int(r.get('الأسهم') or 0):,} سهم • صافي {float(r.get('صافي TP1') or 0):,.0f}</span></div>
+  {f'<div class="txt-gold" style="font-size:11px;margin-top:4px;">{escape(str(r.get("محدود بالسيولة")))}</div>' if r.get("محدود بالسيولة") else ''}
 </div>"""
 
 
