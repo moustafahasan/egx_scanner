@@ -36,8 +36,9 @@ _HEADERS = {
     "Referer": "https://www.mubasher.info/markets/EGX/stocks/COMI",
     "Accept-Language": "en,ar;q=0.8",
 }
-_TIMEOUT = 20
-_RETRIES = 2
+# مهل قصيرة مقصودة (V11.5): فشل سريع ثم fallback لـ Yahoo بدل تجميد الواجهة.
+_TIMEOUT = 15
+_RETRIES = 1
 
 
 def normalize_symbol(ticker) -> str:

@@ -4,9 +4,11 @@ import io
 import json
 import math
 import time
+import threading
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, date, timedelta, timezone
 
 import streamlit as st
@@ -955,23 +957,22 @@ def estimate_time_horizon(atr: float, close: float, rvol: float = 1.0, score: in
 
 @st.cache_data(ttl=900, show_spinner=False)
 def fetch_commodities() -> dict:
-    """سحب بيانات المعادن والبترول من Yahoo Finance (V11.4). يُعيد dict متوافق مع tv_map."""
-    out = {}
-    for sym, (name, ticker) in COMMODITIES.items():
+    """سحب بيانات المعادن والبترول من Yahoo Finance — V11.5: التحميلات بالتوازي
+    (3 دفعة واحدة بدل التسلسل) عشان تحميل التطبيق ما يتبطأش."""
+    def _one(sym, name, ticker):
         try:
             df = yf.download(ticker, period="1y", interval="1d", progress=False, auto_adjust=True)
             if df is None or df.empty or len(df) < 30:
-                continue
+                return None
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
             df = df.dropna(subset=["Close", "High", "Low", "Open", "Volume"])
             if df.empty or len(df) < 30:
-                continue
+                return None
             close = float(df["Close"].iloc[-1])
             prev_close = float(df["Close"].iloc[-2]) if len(df) >= 2 else close
             change = ((close - prev_close) / prev_close * 100.0) if prev_close > 0 else 0.0
             vol = float(df["Volume"].iloc[-1])
-            vol_sma = float(df["Volume"].tail(10).mean()) if len(df) >= 10 else vol
             avg_vol10 = float(df["Volume"].tail(10).mean()) if len(df) >= 10 else vol
             avg_vol30 = float(df["Volume"].tail(30).mean()) if len(df) >= 30 else vol
             high = float(df["High"].iloc[-1])
@@ -1006,9 +1007,7 @@ def fetch_commodities() -> dict:
             except Exception:
                 vwap = close
             turnover = close * vol
-            expected_vol = avg_vol10 * 1.0
-            rvol = (vol / expected_vol) if expected_vol > 0 else 1.0
-            out[sym] = {
+            return {
                 "symbol": sym,
                 "name": name,
                 "close": close,
@@ -1040,8 +1039,24 @@ def fetch_commodities() -> dict:
             }
         except Exception as e:
             print(f"[Commodity Fetch Error] {sym}: {e}")
-            continue
-    return out
+            return None
+
+    out = {}
+    _items = list(COMMODITIES.items())
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, len(_items))) as _ex:
+            _futs = {_ex.submit(_one, sym, name, ticker): sym for sym, (name, ticker) in _items}
+            for _f in as_completed(_futs, timeout=60):
+                try:
+                    _rec = _f.result()
+                except Exception:
+                    _rec = None
+                if _rec:
+                    out[_futs[_f]] = _rec
+    except Exception:
+        pass
+    # الحفاظ على ترتيب COMMODITIES الأصلي
+    return {sym: out[sym] for sym in COMMODITIES if sym in out}
 
 
 def score_stock_from_tv(q: dict, market_median_perf1m: float, capital: float, risk_pct: float, fee_rate: float, session_progress: float,
@@ -1215,6 +1230,41 @@ def fetch_mubasher_stock_news(symbol: str) -> list:
 @st.cache_data(ttl=900, show_spinner=False)
 def fetch_market_news(limit: int = 14) -> list:
     return egxmb.fetch_market_news(limit=limit)
+
+
+# ------------------------------------------
+# V11.5: تسخين الكاش في الخلفية — الطلب التقيل (صفحة مباشر ~220KB)
+# بيتحمّل مسبقاً في thread منفصل لحظة اختيار السهم، فالتبويبات تفتح فوراً.
+# الـ thread بيلمس الكاش بس — مفيش أي st.* جواه (أمان threads).
+# ------------------------------------------
+_WARM_POOL = ThreadPoolExecutor(max_workers=3, thread_name_prefix="egx-warm")
+_warm_inflight: set = set()
+_warm_lock = threading.Lock()
+
+
+def _warm_stock(symbol: str):
+    """يحمّل مسبقاً أساسيات+أخبار مباشر للسهم في الخلفية (fire-and-forget)."""
+    if not symbol:
+        return
+    with _warm_lock:
+        if symbol in _warm_inflight:
+            return
+        _warm_inflight.add(symbol)
+
+    def _run():
+        try:
+            fetch_mubasher_fundamentals(symbol)  # يجلب الصفحة مرة واحدة؛ الأخبار تشترك في نفس الكاش
+        except Exception:
+            pass
+        finally:
+            with _warm_lock:
+                _warm_inflight.discard(symbol)
+
+    try:
+        _WARM_POOL.submit(_run)
+    except Exception:
+        with _warm_lock:
+            _warm_inflight.discard(symbol)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -2393,6 +2443,8 @@ if VIEW == "lab":
         )
         selected_data = all_analyzed_map[selected_symbol]
         chg_s = selected_data["التغير %"]
+        # V11.5: تسخين كاش مباشر في الخلفية أثناء تحميل التاريخ — التبويبات تفتح فوراً
+        _warm_stock(selected_symbol)
         # Prefetch history once (V11.4) — avoids 7 redundant yfinance calls
         with st.spinner("جاري تحميل البيانات التاريخية..."):
             _lab_df = fetch_single_stock_history(selected_data["Ticker"])
@@ -2857,17 +2909,30 @@ if VIEW == "lab":
                     _prows = [{"السهم": f"⭐ {selected_symbol}", "الاسم": selected_data["اسم الشركة"],
                                "السعر": selected_data["الإغلاق"], "شهر %": _fmt(_my1), "3 شهور %": _fmt(_my3)}]
                     with st.spinner("جاري مقارنة الأقران..."):
+                        # V11.5: تواريخ الأقران بالتوازي (4 دفعة واحدة) بدل التسلسل — توفير ~75% من الزمن
+                        _peer_dfs = {}
+                        _ex = ThreadPoolExecutor(max_workers=min(4, max(1, len(_peers))))
+                        try:
+                            _futs = {_ex.submit(fetch_single_stock_history, f"{p_}.CA"): p_ for p_ in _peers}
+                            for _f in as_completed(_futs, timeout=35):
+                                try:
+                                    _peer_dfs[_futs[_f]] = _f.result()
+                                except Exception:
+                                    _peer_dfs[_futs[_f]] = pd.DataFrame()
+                        except Exception:
+                            pass
+                        finally:
+                            _ex.shutdown(wait=False, cancel_futures=True)
                         for p_ in _peers:
-                            try:
-                                _pdf = fetch_single_stock_history(f"{p_}.CA")
-                                _p1 = egxh.period_perf(_pdf, 21)
-                                _p3 = egxh.period_perf(_pdf, 63)
-                            except Exception:
-                                _p1 = _p3 = None
+                            _pdf = _peer_dfs.get(p_)
+                            _p1 = egxh.period_perf(_pdf, 21) if _pdf is not None and not _pdf.empty else None
+                            _p3 = egxh.period_perf(_pdf, 63) if _pdf is not None and not _pdf.empty else None
                             _prows.append({"السهم": p_, "الاسم": raw_egx_tv_map[p_].get("name", ""),
                                            "السعر": raw_egx_tv_map[p_].get("close"), "شهر %": _fmt(_p1), "3 شهور %": _fmt(_p3)})
                     st.dataframe(pd.DataFrame(_prows), width="stretch", hide_index=True)
                     st.caption("💡 المقارنة بالأداء فقط — التقييم (P/E) متاح للسهم المختار في الأعلى.")
+            elif t_fund.open:
+                st.caption("ℹ️ تعذر جلب الأساسيات من مباشر لهذا السهم حالياً — ستُعاد المحاولة تلقائياً عند إعادة الفتح (الكاش بيتحدث كل ساعة).")
 
         # 9) التحليل الزمني
         with t_gann:

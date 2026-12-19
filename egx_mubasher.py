@@ -29,8 +29,10 @@ _HEADERS = {
     "Accept": "*/*",
     "Accept-Language": "ar,en;q=0.8",
 }
-_TIMEOUT = 25
-_RETRIES = 2
+# مهل قصيرة مقصودة (V11.5): التطبيق عنده بدائل/حالات فاضية أنيقة،
+# فمن الأفضل فشل سريع مع سقوط أنيق من انتظار طويل يجمّد الواجهة.
+_TIMEOUT = 15
+_RETRIES = 1
 _SCRIPT_MIN_LEN = 4000
 NEWS_BASE = "https://www.mubasher.info/news"
 
