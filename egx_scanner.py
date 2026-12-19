@@ -2808,6 +2808,42 @@ if VIEW == "lab":
                 """, unsafe_allow_html=True)
                 st.link_button("🚀 افتح على TradingView ↗", selected_data["TradingView"], width="stretch")
 
+            # V11.5: السيولة اليومية وتدفق الأموال (من مباشر: Turnover + CashIn/CashOut)
+            if not df_h.empty and "Turnover" in df_h.columns and float(df_h["Turnover"].tail(60).sum()) > 0:
+                st.markdown("---")
+                st.markdown("##### 💧 السيولة اليومية وتدفق الأموال")
+                _ls = egxh.liquidity_stats(df_h)
+                _M = 1_000_000.0
+                l1, l2, l3, l4, l5 = st.columns(5)
+                l1.metric("سيولة اليوم", f"{_ls.get('today', 0) / _M:,.1f}M ج.م")
+                l2.metric("متوسط 10 أيام", f"{(_ls.get('avg_10d') or 0) / _M:,.1f}M")
+                l3.metric("متوسط 30 يوم", f"{(_ls.get('avg_30d') or 0) / _M:,.1f}M")
+                l4.metric("صافي التدفق 30 يوم", f"{(_ls.get('net_flow_30d') or 0) / _M:+,.1f}M")
+                _bs = _ls.get("buy_share_30d_pct")
+                l5.metric("حصة الشراء 30 يوم", f"{_bs:.0f}%" if _bs is not None else "—")
+                _sub = df_h.tail(120)
+                _figl = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.07, row_heights=[0.55, 0.45],
+                                      subplot_titles=("السيولة اليومية (مليون ج.م) + المتوسطات", "تدفق الأموال: صافي الشراء−البيع (مليون ج.م) + التراكمي"))
+                _figl.add_trace(go.Bar(x=_sub.index, y=_sub["Turnover"] / _M, name="السيولة", marker_color=PAL.get("accent", "#38bdf8")), row=1, col=1)
+                if len(_sub) >= 10:
+                    _figl.add_trace(go.Scatter(x=_sub.index, y=df_h["Turnover"].rolling(10).mean().tail(len(_sub)) / _M,
+                                               name="MA10", line=dict(color=PAL["up"], width=1.4)), row=1, col=1)
+                if len(_sub) >= 30:
+                    _figl.add_trace(go.Scatter(x=_sub.index, y=df_h["Turnover"].rolling(30).mean().tail(len(_sub)) / _M,
+                                               name="MA30", line=dict(color=PAL.get("gold", "#f59e0b"), width=1.6)), row=1, col=1)
+                if "CashIn" in _sub.columns:
+                    _net = (_sub["CashIn"] - _sub["CashOut"]) / _M
+                    _figl.add_trace(go.Bar(x=_sub.index, y=_net, name="صافي التدفق اليومي",
+                                           marker_color=[PAL["up"] if v >= 0 else PAL["down"] for v in _net]), row=2, col=1)
+                    _figl.add_trace(go.Scatter(x=_sub.index, y=_net.cumsum(), name="صافي تراكمي (120 يوم)",
+                                               line=dict(color="#A855F7", width=2)), row=2, col=1)
+                _figl.update_layout(height=480, template=TPL, margin=dict(l=10, r=10, t=56, b=10),
+                                    legend=dict(orientation="h", y=1.08), bargap=0.15)
+                st.plotly_chart(_figl, width="stretch", key="liquidity_flow_chart", config={"displayModeBar": False})
+                st.caption("💡 السيولة = قيمة المتداول يومياً بالجنيه • CashIn/CashOut = تداول جانب الشراء/البيع (مصدر: مباشر) • الصافي التراكمي مؤشر تجميع/توزيع — صاعد مع سيولة = اهتمام مؤسسي.")
+            elif not df_h.empty:
+                st.caption("ℹ️ تفاصيل السيولة اليومية متاحة من مصدر مباشر فقط — المصدر الاحتياطي (Yahoo) مستخدم حالياً لهذا السهم.")
+
         # 8) التحليل المالي
         with t_fund:
             fund = fetch_fundamental_analysis(selected_data["Ticker"]) if t_fund.open else {"error": "lazy"}
