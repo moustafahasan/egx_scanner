@@ -1,0 +1,647 @@
+symbol,pair_id,from,to,rows_total,status
+COMI,12865,1990-01-01,2026-12-11,5000,OK
+COMI,12865,2015-01-05,2026-12-11,7898,OK
+TMGH,12889,1990-01-01,2026-12-11,4605,OK
+DSCW,40581,1990-01-01,2026-12-11,2146,OK
+ARAB,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ARAB', 'exchange': 'Kuwait City', 'country': 'Kuwait', 'name': 'Al Arabiya Real Estate Co KSC', 'link': '/equities/arab-real-est-co'}): [(10, 11283, 'ARAB', 'Kuwait'), (0, 1153304, 'XAU/SAR', ''), (0, 1247749, 'DOGE/SAR', '')]"
+ARAB,960753,1990-01-01,2026-12-11,2712,OK
+AALR,40558,1990-01-01,2026-12-11,3811,OK
+ABUK,12964,1990-01-01,2026-12-11,7608,OK
+ACAMD,1115767,1990-01-01,2026-12-11,2048,OK
+ACAP,1203006,1990-01-01,2026-12-11,860,OK
+ACFR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AXPH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Pharmaceuticals', 'link': '/equities/alx.-pharmaceu'}): [(5, 12974, 'AXPH', 'Egypt'), (5, 40570, 'TYCN', 'Egypt'), (0, 961729, 'TIOC1', 'United States')]"
+ACGC,12861,1990-01-01,2026-12-11,6072,OK
+ACTF,1218756,1990-01-01,2026-12-11,636,OK
+ADCI,40559,1990-01-01,2026-12-11,5779,OK
+ADIB,40917,1990-01-01,2026-12-11,7282,OK
+ADPC,40560,1990-01-01,2026-12-11,2515,OK
+ADRI,1052625,1990-01-01,2026-12-11,2813,OK
+AFDI,12894,1990-01-01,2026-12-11,6797,OK
+AFMC,12967,1990-01-01,2026-12-11,6832,OK
+AIDC,1233877,1990-01-01,2026-12-11,331,OK
+AIFI,40565,1990-01-01,2026-12-11,3374,OK
+AIH,40561,1990-01-01,2026-12-11,6210,OK
+AJWA,12862,1990-01-01,2026-12-11,4231,OK
+ALCN,40563,1990-01-01,2026-12-11,5157,OK
+ALEX,40564,1990-01-01,2026-12-11,4905,OK
+ALUM,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'EGAL', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Egypt Aluminum', 'link': '/equities/egypt-aluminum'}): [(5, 40587, 'EGAL', 'Egypt'), (0, 9235, 'RS', 'United States'), (0, 39326, 'CENX', 'United States')]"
+ALXD,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AMOC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Mineral Oils Company', 'link': '/equities/alx-mineral-oi'}): [(5, 12971, 'AMOC', 'Egypt'), (5, 12955, 'SPIN', 'Egypt'), (5, 12974, 'AXPH', 'Egypt')]"
+AMER,40567,1990-01-01,2026-12-11,3853,OK
+AMES,40568,1990-01-01,2026-12-11,2764,OK
+AMIA,40569,1990-01-01,2026-12-11,4053,OK
+AMII,40573,1990-01-01,2026-12-11,3926,OK
+AMOC,12971,1990-01-01,2026-12-11,5132,OK
+AMPI,1052615,1990-01-01,2026-12-11,3246,OK
+ANCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SEMI', 'exchange': 'Amsterdam', 'country': 'Netherlands', 'name': 'iShares MSCI Global Semiconductors UCITS ETF USD Acc', 'link': '/etfs/semi-amsterdam'}): [(0, 1177088, 'SEMI', 'Netherlands'), (0, 1123175, 'IB01', 'United Kingdom'), (0, 1231370, 'QUTM', 'Germany')]"
+APPC,40571,1990-01-01,2026-12-11,2073,OK
+APPF,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'APPF', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Appfolio Inc', 'link': '/equities/appfolio-inc'}): [(10, 955558, 'APPF', 'United States'), (0, 1233768, '1APPF', 'Italy'), (0, 1137290, '4P0', 'Germany')]"
+APSW,12863,1990-01-01,2026-12-11,7690,OK
+ARAB,960753,2026-12-03,2026-12-11,2712,OK
+ARCC,950023,1990-01-01,2026-12-11,3045,OK
+AREH,12897,1990-01-01,2026-12-11,4575,OK
+ASCM,12898,1990-01-01,2026-12-11,4773,OK
+ASPI,12884,1990-01-01,2026-12-11,4452,OK
+ATLC,1057138,1990-01-01,2026-12-11,2086,OK
+ATQA,40574,1990-01-01,2026-12-11,2906,OK
+AXPH,12974,1990-01-01,2026-12-11,5608,OK
+BIDI,1162330,1990-01-01,2026-12-11,3240,OK
+BIGP,1052617,1990-01-01,2026-12-11,3681,OK
+BINV,1073052,1990-01-01,2026-12-11,2552,OK
+BIOC,12975,1990-01-01,2026-12-11,4294,OK
+BONY,1233358,1990-01-01,2026-12-11,457,OK
+BQDC,1255621,1990-01-01,2026-12-11,31,OK
+BTFH,40576,1990-01-01,2026-12-11,3556,OK
+CAED,40577,1990-01-01,2026-12-11,2562,OK
+CANA,12977,1990-01-01,2026-12-11,6732,OK
+CCAP,12864,1990-01-01,2026-12-11,4104,OK
+CCRS,12900,1990-01-01,2026-12-11,4799,OK
+CEFM,12901,1990-01-01,2026-12-11,7236,OK
+CERA,40579,1990-01-01,2026-12-11,6044,OK
+CFGH,12969,1990-01-01,2026-12-11,4497,OK
+CICH,1075451,1990-01-01,2026-12-11,2085,OK
+CID,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'CID', 'exchange': 'Hanoi', 'country': 'Vietnam', 'name': 'Construction and Infrastructure Development JSC', 'link': '/equities/cinde'}): [(10, 41949, 'CID', 'Vietnam'), (5, 12964, 'ABUK', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+CIEB,12979,1990-01-01,2026-12-11,5782,OK
+CIRA,40580,1990-01-01,2026-12-11,3660,OK
+CLHO,985148,1990-01-01,2026-12-11,2576,OK
+CNFN,1121784,1990-01-01,2026-12-11,1712,OK
+COMI,12865,2026-12-03,2026-12-11,7898,OK
+COPR,12879,1990-01-01,2026-12-11,4357,OK
+COSG,12903,1990-01-01,2026-12-11,4513,OK
+CPCI,12981,1990-01-01,2026-12-11,6159,OK
+CPME,1233491,1990-01-01,2026-12-11,506,OK
+CRST,12866,1990-01-01,2026-12-11,4562,OK
+CSAG,12904,1990-01-01,2026-12-11,6935,OK
+DAPH,12905,1990-01-01,2026-12-11,6512,OK
+DCCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'DCCCX', 'exchange': 'US Funds', 'country': 'United States', 'name': 'Nomura Small Cap Core Fund Class C', 'link': '/funds/delaware-small-cap-core-c'}): [(0, 1001163, 'DCCCX', 'United States'), (0, 20299, 'MLM', 'United States'), (0, 1256753, 'MLM1YUSAX', 'United States')]"
+DCRC,12906,1990-01-01,2026-12-11,4645,OK
+DEIN,12983,1990-01-01,2026-12-11,4782,OK
+DGTZ,1207928,1990-01-01,2026-12-11,894,OK
+DOMT,969108,1990-01-01,2026-12-11,2526,OK
+DSCW,40581,2026-12-03,2026-12-11,2146,OK
+DTPP,12908,1990-01-01,2026-12-11,3250,OK
+EALR,40582,1990-01-01,2026-12-11,3307,OK
+EASB,40583,1990-01-01,2026-12-11,3767,OK
+EAST,12986,1990-01-01,2026-12-11,7011,OK
+EBSC,40584,1990-01-01,2026-12-11,1625,OK
+ECAP,12909,1990-01-01,2026-12-11,6707,OK
+EDFM,12987,1990-01-01,2026-12-11,6652,OK
+EEII,40586,1990-01-01,2026-12-11,3397,OK
+EEP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MIEG00000PEG', 'exchange': 'Global Indexes', 'country': 'Egypt', 'name': 'MSCI Egypt', 'link': '/indices/msci-egypt'}): [(5, 942917, 'MIEG00000PEG', 'Egypt'), (5, 12874, 'ETEL', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EFAC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EFIC,12910,1990-01-01,2026-12-11,7272,OK
+EFID,992622,1990-01-01,2026-12-11,2633,OK
+EFIH,1178529,1990-01-01,2026-12-11,1258,OK
+EGAL,40587,1990-01-01,2026-12-11,6103,OK
+EGAS,12989,1990-01-01,2026-12-11,5754,OK
+EGBE,12991,1990-01-01,2026-12-11,6430,OK
+EGCH,12992,1990-01-01,2026-12-11,6375,OK
+EGOTH,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELSH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Shams Housing & Urbanization', 'link': '/equities/shams-hous-dev'}): [(5, 12913, 'ELSH', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (5, 12888, 'SWDY', 'Egypt')]"
+EGREF,1178526,1990-01-01,2026-12-11,964,OK
+EGS30AJ1C016-EGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'DIFC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'International Dry Ice Company', 'link': '/equities/difco-2'}): [(5, 1052624, 'DIFC', 'Egypt'), (5, 1052624, 'DIFC', 'Egypt')]"
+EGS3E071C013-EGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ACRO', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Acrowmisr for Metallic Scaffoldings and Frameworks SAE', 'link': '/equities/acrow-misr'}): [(5, 12893, 'ACRO', 'Egypt'), (5, 12893, 'ACRO', 'Egypt')]"
+EGS3I0S1C019,1052621,1990-01-01,2026-12-11,3072,OK
+EGS48271C018-EGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 10253, 'TRY/EGP', 'Egypt')]"
+EGS65101C015,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AIDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Arabia for Investment and Development SAE', 'link': '/equities/arabia-for-investment-and'}): [(5, 1233877, 'AIDC', 'Egypt'), (5, 40605, 'KWIN', 'Egypt'), (5, 12879, 'COPR', 'Egypt')]"
+EGS65621C012,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Palm Hills Development Company', 'link': '/equities/palm-hill-dev'}): [(5, 12883, 'PHDC', 'Egypt'), (5, 1233358, 'BONY', 'Egypt'), (5, 12897, 'AREH', 'Egypt')]"
+EGS65861C014,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCDI', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Sixth of October Development and Investment Co SAE', 'link': '/equities/6th-oct-dev-in'}): [(5, 12880, 'OCDI', 'Egypt'), (5, 12917, 'GIHD', 'Egypt'), (5, 12960, 'UNIT', 'Egypt')]"
+EGS659O1C015,1052614,1990-01-01,2026-12-11,1910,OK
+EGS72L31C011,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHTV', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Pyramisa Hotels', 'link': '/equities/pyramisa-hotel'}): [(5, 12993, 'PHTV', 'Egypt'), (0, 1238359, 'SOL/ARS', '')]"
+EGS924P1C013,,1990-01-01,2026-12-11,0,FAIL pair_id: لا توجد نتيجة بحث على Investing (آخر HTTP=200)
+EGSA,40588,1990-01-01,2026-12-11,5427,OK
+EGTS,12867,1990-01-01,2026-12-11,5385,OK
+EGWA,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELWA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Wadi for International and Investment Development SAE', 'link': '/equities/el-wadi-co.-for-touristic-invest'}): [(5, 40591, 'ELWA', 'Egypt'), (5, 40588, 'EGSA', 'Egypt'), (0, 1232836, 'EGHA', 'United States')]"
+EHDR,12911,1990-01-01,2026-12-11,4952,OK
+EITP,40589,1990-01-01,2026-12-11,1409,OK
+ELAB,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELAB', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'PMGC Holdings Inc', 'link': '/equities/elevai-labs'}): [(10, 1208682, 'ELAB', 'United States'), (5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt')]"
+ELEC,12869,1990-01-01,2026-12-11,7636,OK
+ELKA,12870,1990-01-01,2026-12-11,7205,OK
+ELNA,12912,1990-01-01,2026-12-11,4290,OK
+ELSH,12913,1990-01-01,2026-12-11,7890,OK
+ELWA,40591,1990-01-01,2026-12-11,3394,OK
+EMFD,960752,1990-01-01,2026-12-11,2781,OK
+ENGC,12914,1990-01-01,2026-12-11,6862,OK
+ENPI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBEG', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'MB for Engineering and Contracting', 'link': '/equities/mb-engineering'}): [(5, 1052626, 'MBEG', 'Egypt'), (5, 12914, 'ENGC', 'Egypt'), (0, 31028, 'ENPH', 'United States')]"
+EOSB,40592,1990-01-01,2026-12-11,2551,OK
+EPCO,12872,1990-01-01,2026-12-11,5988,OK
+EPPK,40593,1990-01-01,2026-12-11,3954,OK
+ETEL,12874,1990-01-01,2026-12-11,5084,OK
+ETRS,12915,1990-01-01,2026-12-11,5064,OK
+EXPA,13001,1990-01-01,2026-12-11,7154,OK
+FAIT,13002,1990-01-01,2026-12-11,5057,OK
+FAITA,40594,1990-01-01,2026-12-11,5539,OK
+FERC,1162332,1990-01-01,2026-12-11,1167,OK
+FIRE,1162331,1990-01-01,2026-12-11,1803,OK
+FNAR,1052620,1990-01-01,2026-12-11,2166,OK
+FTNS,1208727,1990-01-01,2026-12-11,890,OK
+FWRY,1152800,1990-01-01,2026-12-11,1786,OK
+GBCO,12899,1990-01-01,2026-12-11,4572,OK
+GDWA,1178527,1990-01-01,2026-12-11,1258,OK
+GEOS,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GEOS', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Geospace Technologies Corporation', 'link': '/equities/oyo-geospace-corp'}): [(10, 16854, 'GEOS', 'United States'), (10, 1156838, 'GEOS', 'Norway'), (10, 16854, 'GEOS', 'United States')]"
+GGCC,12916,1990-01-01,2026-12-11,6956,OK
+GGRN,1226719,1990-01-01,2026-12-11,447,OK
+GIHD,12917,1990-01-01,2026-12-11,4552,OK
+GMCI,12919,1990-01-01,2026-12-11,4193,OK
+GOUR,1239871,1990-01-01,2026-12-11,216,OK
+GPIM,40590,1990-01-01,2026-12-11,3646,OK
+GPPL,40598,1990-01-01,2026-12-11,1133,OK
+GRCA,12920,1990-01-01,2026-12-11,3070,OK
+GROV,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GROV', 'exchange': 'NYSE', 'country': 'United States', 'name': 'Grove Collaborative Holdings Inc', 'link': '/equities/virgin-group-acquisition'}): [(10, 1173563, 'GROV', 'United States'), (10, 1173563, 'GROV', 'United States'), (0, 1247592, 'GROVE/EUR', '')]"
+GSSC,13003,1990-01-01,2026-12-11,6873,OK
+GTEX,1212958,1990-01-01,2026-12-11,650,OK
+GTHE,12882,1990-01-01,2026-12-11,5160,OK
+GTWL,40599,1990-01-01,2026-12-11,2452,OK
+HBCO,1224792,1990-01-01,2026-12-11,541,OK
+HDBK,12921,1990-01-01,2026-12-11,6433,OK
+HDST,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'HDST', 'exchange': 'Tel Aviv', 'country': 'Israel', 'name': 'HBL Hadasit Bio Holdings Ltd', 'link': '/equities/hbl-hadasit-bio'}): [(10, 11873, 'HDST', 'Israel'), (0, 1166843, 'RMI', 'Canada')]"
+HELI,12922,1990-01-01,2026-12-11,6577,OK
+HRHO,12875,1990-01-01,2026-12-11,6305,OK
+IBCT,1162333,1990-01-01,2026-12-11,1672,OK
+ICFC,1052616,1990-01-01,2026-12-11,2923,OK
+ICID,12923,1990-01-01,2026-12-11,4218,OK
+ICLE,40601,1990-01-01,2026-12-11,791,OK
+IDRE,40602,1990-01-01,2026-12-11,3597,OK
+IEEC,950024,1990-01-01,2026-12-11,4667,OK
+IFAP,12925,1990-01-01,2026-12-11,4686,OK
+INEG,1052608,1990-01-01,2026-12-11,2527,OK
+INFI,40603,1990-01-01,2026-12-11,4290,OK
+IRAX,13006,1990-01-01,2026-12-11,5593,OK
+IRON,12926,1990-01-01,2026-12-11,7287,OK
+ISMA,12927,1990-01-01,2026-12-11,4459,OK
+ISMQ,1174541,1990-01-01,2026-12-11,1347,OK
+ISPH,1056341,1990-01-01,2026-12-11,2187,OK
+JUFO,40604,1990-01-01,2026-12-11,3921,OK
+KABO,12928,1990-01-01,2026-12-11,6498,OK
+KNGC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'KNGC', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Brompton Canadian Cash Flow Kings ETF', 'link': '/etfs/kngc'}): [(10, 1217213, 'KNGC', 'Canada'), (5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt')]"
+KORA,1244005,1990-01-01,2026-12-11,483,OK
+KRDI,1184823,1990-01-01,2026-12-11,1199,OK
+KWIN,40605,1990-01-01,2026-12-11,2996,OK
+KZPC,13008,1990-01-01,2026-12-11,5811,OK
+LCSW,12929,1990-01-01,2026-12-11,4398,OK
+LKGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'LKSP', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Lake Superior Acquisition Corp', 'link': '/equities/lake-superior-acquisition'}): [(0, 1236565, 'LKSP', 'United States'), (0, 1235225, 'LKSPU', 'United States'), (0, 1254235, 'LKPSEC', 'India')]"
+LUTS,1203038,1990-01-01,2026-12-11,982,OK
+MAAL,1171365,1990-01-01,2026-12-11,2450,OK
+MASR,12932,1990-01-01,2026-12-11,7306,OK
+MBEG,1052626,1990-01-01,2026-12-11,2214,OK
+MBSC,12965,1990-01-01,2026-12-11,6229,OK
+MCQE,12966,1990-01-01,2026-12-11,6273,OK
+MCRO,1185538,1990-01-01,2026-12-11,1268,OK
+MEGM,40608,1990-01-01,2026-12-11,692,OK
+MENA,12930,1990-01-01,2026-12-11,6322,OK
+MEPA,40609,1990-01-01,2026-12-11,3633,OK
+MFPC,997882,1990-01-01,2026-12-11,2567,OK
+MFSC,12968,1990-01-01,2026-12-11,6295,OK
+MHOT,12970,1990-01-01,2026-12-11,6073,OK
+MICH,12931,1990-01-01,2026-12-11,7799,OK
+MILS,12972,1990-01-01,2026-12-11,7287,OK
+MIPH,40610,1990-01-01,2026-12-11,2771,OK
+MISR,1180464,1990-01-01,2026-12-11,1325,OK
+MITR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MITR', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Mitrajaya Holdings Bhd', 'link': '/equities/mitrajaya-holdings-bhd'}): [(10, 950418, 'MITR', 'Malaysia'), (5, 997882, 'MFPC', 'Egypt'), (5, 1257463, 'MLIC', 'Egypt')]"
+MLIC,1257463,1990-01-01,2026-12-11,182,OK
+MMAT,40611,1990-01-01,2026-12-11,2906,OK
+MMHC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELSH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Shams Housing & Urbanization', 'link': '/equities/shams-hous-dev'}): [(5, 12913, 'ELSH', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (5, 12888, 'SWDY', 'Egypt')]"
+MOED,1052619,1990-01-01,2026-12-11,3155,OK
+MOIL,12876,1990-01-01,2026-12-11,4499,OK
+MOIN,12973,1990-01-01,2026-12-11,5422,OK
+MOSC,12933,1990-01-01,2026-12-11,4554,OK
+MPCI,40612,1990-01-01,2026-12-11,4954,OK
+MPCO,12934,1990-01-01,2026-12-11,4800,OK
+MPRC,12877,1990-01-01,2026-12-11,6588,OK
+MTIE,1010530,1990-01-01,2026-12-11,2409,OK
+NAHO,12935,1990-01-01,2026-12-11,4751,OK
+NAMI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NAMI', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Jinxin Technology Holding Co', 'link': '/equities/jinxin-tech-holding'}): [(10, 1221877, 'NAMI', 'United States'), (0, 1232077, 'NAMM', 'United States'), (0, 1203309, 'STXNAMJ', 'South Africa')]"
+NAPR,1233747,1990-01-01,2026-12-11,682,OK
+NARE,40622,1990-01-01,2026-12-11,3051,OK
+NBCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NBCC', 'exchange': 'NSE', 'country': 'India', 'name': 'NBCC India Ltd', 'link': '/equities/national-bu'}): [(10, 100271, 'NBCC', 'India'), (0, 945196, '534309', 'India'), (0, 993110, 'IKHC', 'Iraq')]"
+NBKE,40636,1990-01-01,2026-12-11,5773,OK
+NCCW,12937,1990-01-01,2026-12-11,5707,OK
+NCGC,12938,1990-01-01,2026-12-11,2342,OK
+NDRL,40615,1990-01-01,2026-12-11,776,OK
+NEDA,12940,1990-01-01,2026-12-11,4783,OK
+NFCI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NFCI', 'exchange': 'Oman', 'country': 'Oman', 'name': 'National Finance Co SAOG', 'link': '/equities/natl-finance'}): [(10, 13473, 'NFCI', 'Oman'), (5, 12964, 'ABUK', 'Egypt')]"
+NHPS,40616,1990-01-01,2026-12-11,3308,OK
+NINH,12941,1990-01-01,2026-12-11,3500,OK
+NIPH,12980,1990-01-01,2026-12-11,5089,OK
+NMIN,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELNA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Nasr for Manufacturing Agricultural Crops SAE', 'link': '/equities/el-naser-agr-c'}): [(5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (0, 8874, 'NQZ26', 'United States')]"
+OBRI,40618,1990-01-01,2026-12-11,3271,OK
+OCAP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCAP', 'exchange': 'Jakarta', 'country': 'Indonesia', 'name': 'Onix Capital Tbk', 'link': '/equities/onix-capital'}): [(10, 101249, 'OCAP', 'Indonesia'), (0, 1200505, 'OCAPP', 'Canada'), (0, 24393, 'NOG', 'United States')]"
+OCDI,12880,1990-01-01,2026-12-11,6652,OK
+OCPH,40619,1990-01-01,2026-12-11,1291,OK
+ODIN,12892,1990-01-01,2026-12-11,5996,OK
+OFH,1170419,1990-01-01,2026-12-11,1412,OK
+OIH,40621,1990-01-01,2026-12-11,3616,OK
+OLFI,994418,1990-01-01,2026-12-11,2317,OK
+ORAS,1243637,1990-01-01,2026-12-11,310,OK
+ORHD,40620,1990-01-01,2026-12-11,5085,OK
+ORWE,12943,1990-01-01,2026-12-11,6765,OK
+PACH,12988,1990-01-01,2026-12-11,6762,OK
+PHAR,12990,1990-01-01,2026-12-11,7036,OK
+PHDC,12883,1990-01-01,2026-12-11,4499,OK
+PHGC,1212435,1990-01-01,2026-12-11,700,OK
+PHTV,12993,1990-01-01,2026-12-11,4182,OK
+PMSC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MSM', 'exchange': 'NYSE', 'country': 'United States', 'name': 'MSC Industrial Direct Company Inc', 'link': '/equities/msc-industrial-direct-comp-inc'}): [(0, 20267, 'MSM', 'United States'), (0, 21260, 'PKX', 'United States'), (0, 1208682, 'ELAB', 'United States')]"
+POCO,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': '300811', 'exchange': 'Shenzhen', 'country': 'China', 'name': 'Poco Holding\xa0Co Ltd', 'link': '/equities/poco-holding-co-ltd'}): [(0, 1156245, '300811', 'China'), (0, 995723, 'SAC', 'Vietnam'), (0, 976502, 'SGP', 'Vietnam')]"
+POUL,12945,1990-01-01,2026-12-11,5986,OK
+PRCL,12946,1990-01-01,2026-12-11,5792,OK
+PRDC,1178528,1990-01-01,2026-12-11,1257,OK
+PRMH,12994,1990-01-01,2026-12-11,4043,OK
+QNBE,12982,1990-01-01,2026-12-11,6987,OK
+RACC,1036884,1990-01-01,2026-12-11,2080,OK
+RAKT,12947,1990-01-01,2026-12-11,6999,OK
+RAYA,12948,1990-01-01,2026-12-11,5165,OK
+RKAZ,1052611,1990-01-01,2026-12-11,2223,OK
+RMDA,1156268,1990-01-01,2026-12-11,1710,OK
+RMTV,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ROTO', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Rowad Tourism Co SAE', 'link': '/equities/rowad-tourism'}): [(5, 12949, 'ROTO', 'Egypt'), (0, 960393, 'RMT', 'United States'), (0, 1239503, 'CMTV', 'United States')]"
+ROTO,12949,1990-01-01,2026-12-11,4435,OK
+RREI,40623,1990-01-01,2026-12-11,4483,OK
+RTVC,12885,1990-01-01,2026-12-11,4832,OK
+RUBX,12950,1990-01-01,2026-12-11,4368,OK
+SAIB,12996,1990-01-01,2026-12-11,1260,OK
+SAUD,12951,1990-01-01,2026-12-11,6440,OK
+SCEM,12998,1990-01-01,2026-12-11,6255,OK
+SCFM,12999,1990-01-01,2026-12-11,6032,OK
+SCTS,40625,1990-01-01,2026-12-11,3288,OK
+SDTI,40626,1990-01-01,2026-12-11,4820,OK
+SEIG,13000,1990-01-01,2026-12-11,3920,OK
+SIEG,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SIEG', 'exchange': 'Karachi', 'country': 'Pakistan', 'name': 'Siemens Pakistan Engineering Co Ltd', 'link': '/equities/siemens-eng.'}): [(10, 104027, 'SIEG', 'Pakistan'), (10, 17362, 'SIEG', 'Hungary'), (10, 1161763, 'SIEG', 'Romania')]"
+SINA,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SINA', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Sinaran Advance Group Bhd', 'link': '/equities/k-star-sports-ltd'}): [(10, 950374, 'SINA', 'Malaysia'), (5, 12998, 'SCEM', 'Egypt'), (5, 12998, 'SCEM', 'Egypt')]"
+SIPC,992995,1990-01-01,2026-12-11,2975,OK
+SKPC,12886,1990-01-01,2026-12-11,5205,OK
+SMFR,12953,1990-01-01,2026-12-11,5001,OK
+SMPP,40631,1990-01-01,2026-12-11,2883,OK
+SNFC,12954,1990-01-01,2026-12-11,4570,OK
+SNFI,992996,1990-01-01,2026-12-11,1832,OK
+SPHT,40632,1990-01-01,2026-12-11,724,OK
+SPIN,12955,1990-01-01,2026-12-11,6542,OK
+SPMD,1129365,1990-01-01,2026-12-11,1856,OK
+SPRK,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SPRK', 'exchange': 'CSE', 'country': 'Canada', 'name': 'Spark Energy Minerals Inc', 'link': '/equities/maxtech-ventures'}): [(10, 1166306, 'SPRK', 'Canada'), (0, 1121138, 'SMOF', 'Iraq')]"
+SUCE,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBSC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Misr Beni Suef Cement', 'link': '/equities/misr-beni-suef-cement'}): [(5, 12965, 'MBSC', 'Egypt'), (0, 1161716, 'ELEL', 'Romania'), (0, 1110976, '0P0000YK3E', 'Brazil')]"
+SUGR,12956,1990-01-01,2026-12-11,5190,OK
+SVCE,12887,1990-01-01,2026-12-11,6148,OK
+SWDY,12888,1990-01-01,2026-12-11,4950,OK
+TALM,1172876,1990-01-01,2026-12-11,1382,OK
+TANM,1174905,1990-01-01,2026-12-11,1326,OK
+TAQA,1204783,1990-01-01,2026-12-11,851,OK
+TMGH,12889,2026-12-03,2026-12-11,4605,OK
+TORA,13004,1990-01-01,2026-12-11,6343,OK
+TOUR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'TOUR', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Tuniu Corp ADR', 'link': '/equities/tuniu-corp'}): [(10, 101924, 'TOUR', 'United States'), (5, 40626, 'SDTI', 'Egypt'), (5, 12867, 'EGTS', 'Egypt')]"
+TRTO,12957,1990-01-01,2026-12-11,3952,OK
+TWSA,1236741,1990-01-01,2026-12-11,473,OK
+TYCN,40570,1990-01-01,2026-12-11,3067,OK
+UBEE,1224080,1990-01-01,2026-12-11,519,OK
+UEFM,13005,1990-01-01,2026-12-11,6593,OK
+UEGC,12890,1990-01-01,2026-12-11,6615,OK
+UNIP,12959,1990-01-01,2026-12-11,5403,OK
+UNIT,12960,1990-01-01,2026-12-11,7533,OK
+UPMS,1162335,1990-01-01,2026-12-11,1585,OK
+UTOP,1052618,1990-01-01,2026-12-11,2418,OK
+VALU,1232685,1990-01-01,2026-12-11,379,OK
+VERT,1052623,1990-01-01,2026-12-11,1504,OK
+VLMR,12868,1990-01-01,2026-12-11,6691,OK
+VLMRA,1178525,1990-01-01,2026-12-11,1272,OK
+WATP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'WATP', 'exchange': 'TSXV', 'country': 'Canada', 'name': 'Whatcom Capital II Corp', 'link': '/equities/whatcom-capital-ii'}): [(10, 1184557, 'WATP', 'Canada'), (0, 950763, '300013', 'China'), (0, 100693, '600540', 'China')]"
+WCDF,13007,1990-01-01,2026-12-11,6872,OK
+WKOL,40638,1990-01-01,2026-12-11,3211,OK
+YAYT,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'BTE', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Baytex Energy Corp', 'link': '/equities/baytex-energy'}): [(0, 24479, 'BTE', 'Canada'), (0, 1178932, 'PAYTM', 'India'), (0, 1256611, 'YANT', 'United States')]"
+ZEOT,12961,1990-01-01,2026-12-11,7222,OK
+ZMID,12962,1990-01-01,2026-12-11,4220,OK
+ACFR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AXPH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Pharmaceuticals', 'link': '/equities/alx.-pharmaceu'}): [(5, 12974, 'AXPH', 'Egypt'), (5, 40570, 'TYCN', 'Egypt'), (0, 961729, 'TIOC1', 'United States')]"
+ALUM,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'EGAL', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Egypt Aluminum', 'link': '/equities/egypt-aluminum'}): [(5, 40587, 'EGAL', 'Egypt'), (0, 9235, 'RS', 'United States'), (0, 39326, 'CENX', 'United States')]"
+ALXD,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AMOC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Mineral Oils Company', 'link': '/equities/alx-mineral-oi'}): [(5, 12971, 'AMOC', 'Egypt'), (5, 12955, 'SPIN', 'Egypt'), (5, 12974, 'AXPH', 'Egypt')]"
+ANCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SEMI', 'exchange': 'Amsterdam', 'country': 'Netherlands', 'name': 'iShares MSCI Global Semiconductors UCITS ETF USD Acc', 'link': '/etfs/semi-amsterdam'}): [(0, 1177088, 'SEMI', 'Netherlands'), (0, 1123175, 'IB01', 'United Kingdom'), (0, 1231370, 'QUTM', 'Germany')]"
+APPF,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'APPF', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Appfolio Inc', 'link': '/equities/appfolio-inc'}): [(10, 955558, 'APPF', 'United States'), (0, 1233768, '1APPF', 'Italy'), (0, 1137290, '4P0', 'Germany')]"
+CID,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'CID', 'exchange': 'Hanoi', 'country': 'Vietnam', 'name': 'Construction and Infrastructure Development JSC', 'link': '/equities/cinde'}): [(10, 41949, 'CID', 'Vietnam'), (5, 12964, 'ABUK', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+DCCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'DCCCX', 'exchange': 'US Funds', 'country': 'United States', 'name': 'Nomura Small Cap Core Fund Class C', 'link': '/funds/delaware-small-cap-core-c'}): [(0, 1001163, 'DCCCX', 'United States'), (0, 20299, 'MLM', 'United States'), (0, 1256753, 'MLM1YUSAX', 'United States')]"
+EEP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MIEG00000PEG', 'exchange': 'Global Indexes', 'country': 'Egypt', 'name': 'MSCI Egypt', 'link': '/indices/msci-egypt'}): [(5, 942917, 'MIEG00000PEG', 'Egypt'), (5, 12874, 'ETEL', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EFAC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EGOTH,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELSH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Shams Housing & Urbanization', 'link': '/equities/shams-hous-dev'}): [(5, 12913, 'ELSH', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (5, 12888, 'SWDY', 'Egypt')]"
+EGS30AJ1C016-EGP,1052624,1990-01-01,2026-12-11,899,OK
+EGS3E071C013-EGP,12893,1990-01-01,2026-12-11,5442,OK
+EGS48271C018-EGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 10253, 'TRY/EGP', 'Egypt')]"
+EGS65101C015,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AIDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Arabia for Investment and Development SAE', 'link': '/equities/arabia-for-investment-and'}): [(5, 1233877, 'AIDC', 'Egypt'), (5, 40605, 'KWIN', 'Egypt'), (5, 12879, 'COPR', 'Egypt')]"
+EGS65621C012,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Palm Hills Development Company', 'link': '/equities/palm-hill-dev'}): [(5, 12883, 'PHDC', 'Egypt'), (5, 1233358, 'BONY', 'Egypt'), (5, 12897, 'AREH', 'Egypt')]"
+EGS65861C014,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCDI', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Sixth of October Development and Investment Co SAE', 'link': '/equities/6th-oct-dev-in'}): [(5, 12880, 'OCDI', 'Egypt'), (5, 12917, 'GIHD', 'Egypt'), (5, 12960, 'UNIT', 'Egypt')]"
+EGS72L31C011,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHTV', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Pyramisa Hotels', 'link': '/equities/pyramisa-hotel'}): [(5, 12993, 'PHTV', 'Egypt'), (0, 1238359, 'SOL/ARS', '')]"
+EGS924P1C013,,1990-01-01,2026-12-11,0,FAIL pair_id: لا توجد نتيجة بحث على Investing (آخر HTTP=200)
+EGWA,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELWA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Wadi for International and Investment Development SAE', 'link': '/equities/el-wadi-co.-for-touristic-invest'}): [(5, 40591, 'ELWA', 'Egypt'), (5, 40588, 'EGSA', 'Egypt'), (0, 1232836, 'EGHA', 'United States')]"
+ELAB,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELAB', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'PMGC Holdings Inc', 'link': '/equities/elevai-labs'}): [(10, 1208682, 'ELAB', 'United States'), (5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt')]"
+ENPI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBEG', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'MB for Engineering and Contracting', 'link': '/equities/mb-engineering'}): [(5, 1052626, 'MBEG', 'Egypt'), (5, 12914, 'ENGC', 'Egypt'), (0, 31028, 'ENPH', 'United States')]"
+GEOS,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GEOS', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Geospace Technologies Corporation', 'link': '/equities/oyo-geospace-corp'}): [(10, 16854, 'GEOS', 'United States'), (10, 1156838, 'GEOS', 'Norway'), (10, 16854, 'GEOS', 'United States')]"
+GROV,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GROV', 'exchange': 'NYSE', 'country': 'United States', 'name': 'Grove Collaborative Holdings Inc', 'link': '/equities/virgin-group-acquisition'}): [(10, 1173563, 'GROV', 'United States'), (10, 1173563, 'GROV', 'United States'), (0, 1247592, 'GROVE/EUR', '')]"
+HDST,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'HDST', 'exchange': 'Tel Aviv', 'country': 'Israel', 'name': 'HBL Hadasit Bio Holdings Ltd', 'link': '/equities/hbl-hadasit-bio'}): [(10, 11873, 'HDST', 'Israel'), (0, 1166843, 'RMI', 'Canada')]"
+KNGC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'KNGC', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Brompton Canadian Cash Flow Kings ETF', 'link': '/etfs/kngc'}): [(10, 1217213, 'KNGC', 'Canada'), (5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt')]"
+LKGP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'LKSP', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Lake Superior Acquisition Corp', 'link': '/equities/lake-superior-acquisition'}): [(0, 1236565, 'LKSP', 'United States'), (0, 1235225, 'LKSPU', 'United States'), (0, 1254235, 'LKPSEC', 'India')]"
+MITR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MITR', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Mitrajaya Holdings Bhd', 'link': '/equities/mitrajaya-holdings-bhd'}): [(10, 950418, 'MITR', 'Malaysia'), (5, 997882, 'MFPC', 'Egypt'), (5, 1257463, 'MLIC', 'Egypt')]"
+MMHC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELSH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Shams Housing & Urbanization', 'link': '/equities/shams-hous-dev'}): [(5, 12913, 'ELSH', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (5, 12888, 'SWDY', 'Egypt')]"
+NAMI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NAMI', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Jinxin Technology Holding Co', 'link': '/equities/jinxin-tech-holding'}): [(10, 1221877, 'NAMI', 'United States'), (0, 1232077, 'NAMM', 'United States'), (0, 1203309, 'STXNAMJ', 'South Africa')]"
+NBCC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NBCC', 'exchange': 'NSE', 'country': 'India', 'name': 'NBCC India Ltd', 'link': '/equities/national-bu'}): [(10, 100271, 'NBCC', 'India'), (0, 945196, '534309', 'India'), (0, 993110, 'IKHC', 'Iraq')]"
+NFCI,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NFCI', 'exchange': 'Oman', 'country': 'Oman', 'name': 'National Finance Co SAOG', 'link': '/equities/natl-finance'}): [(10, 13473, 'NFCI', 'Oman'), (5, 12964, 'ABUK', 'Egypt')]"
+NMIN,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELNA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Nasr for Manufacturing Agricultural Crops SAE', 'link': '/equities/el-naser-agr-c'}): [(5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (0, 8874, 'NQZ26', 'United States')]"
+OCAP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCAP', 'exchange': 'Jakarta', 'country': 'Indonesia', 'name': 'Onix Capital Tbk', 'link': '/equities/onix-capital'}): [(10, 101249, 'OCAP', 'Indonesia'), (0, 1200505, 'OCAPP', 'Canada'), (0, 24393, 'NOG', 'United States')]"
+PMSC,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MSM', 'exchange': 'NYSE', 'country': 'United States', 'name': 'MSC Industrial Direct Company Inc', 'link': '/equities/msc-industrial-direct-comp-inc'}): [(0, 20267, 'MSM', 'United States'), (0, 21260, 'PKX', 'United States'), (0, 1208682, 'ELAB', 'United States')]"
+POCO,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': '300811', 'exchange': 'Shenzhen', 'country': 'China', 'name': 'Poco Holding\xa0Co Ltd', 'link': '/equities/poco-holding-co-ltd'}): [(0, 1156245, '300811', 'China'), (0, 995723, 'SAC', 'Vietnam'), (0, 976502, 'SGP', 'Vietnam')]"
+RMTV,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ROTO', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Rowad Tourism Co SAE', 'link': '/equities/rowad-tourism'}): [(5, 12949, 'ROTO', 'Egypt'), (0, 960393, 'RMT', 'United States'), (0, 1239503, 'CMTV', 'United States')]"
+SIEG,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SIEG', 'exchange': 'Karachi', 'country': 'Pakistan', 'name': 'Siemens Pakistan Engineering Co Ltd', 'link': '/equities/siemens-eng.'}): [(10, 104027, 'SIEG', 'Pakistan'), (10, 17362, 'SIEG', 'Hungary'), (10, 1161763, 'SIEG', 'Romania')]"
+SINA,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SINA', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Sinaran Advance Group Bhd', 'link': '/equities/k-star-sports-ltd'}): [(10, 950374, 'SINA', 'Malaysia'), (5, 12998, 'SCEM', 'Egypt'), (5, 12998, 'SCEM', 'Egypt')]"
+SPRK,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SPRK', 'exchange': 'CSE', 'country': 'Canada', 'name': 'Spark Energy Minerals Inc', 'link': '/equities/maxtech-ventures'}): [(10, 1166306, 'SPRK', 'Canada'), (0, 1121138, 'SMOF', 'Iraq')]"
+SUCE,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBSC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Misr Beni Suef Cement', 'link': '/equities/misr-beni-suef-cement'}): [(5, 12965, 'MBSC', 'Egypt'), (0, 1161716, 'ELEL', 'Romania'), (0, 1110976, '0P0000YK3E', 'Brazil')]"
+TOUR,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'TOUR', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Tuniu Corp ADR', 'link': '/equities/tuniu-corp'}): [(10, 101924, 'TOUR', 'United States'), (5, 40626, 'SDTI', 'Egypt'), (5, 12867, 'EGTS', 'Egypt')]"
+WATP,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'WATP', 'exchange': 'TSXV', 'country': 'Canada', 'name': 'Whatcom Capital II Corp', 'link': '/equities/whatcom-capital-ii'}): [(10, 1184557, 'WATP', 'Canada'), (0, 950763, '300013', 'China'), (0, 100693, '600540', 'China')]"
+YAYT,,1990-01-01,2026-12-11,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'BTE', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Baytex Energy Corp', 'link': '/equities/baytex-energy'}): [(0, 24479, 'BTE', 'Canada'), (0, 1178932, 'PAYTM', 'India'), (0, 1256611, 'YANT', 'United States')]"
+AALR,40558,2026-12-03,2026-12-22,3819,OK
+ABUK,12964,2026-12-03,2026-12-22,7616,OK
+ACAMD,1115767,2026-12-03,2026-12-22,2056,OK
+ACAP,1203006,2026-12-03,2026-12-22,868,OK
+ACFR,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AXPH', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Pharmaceuticals', 'link': '/equities/alx.-pharmaceu'}): [(5, 12974, 'AXPH', 'Egypt'), (5, 40570, 'TYCN', 'Egypt'), (0, 961729, 'TIOC1', 'United States')]"
+ACGC,12861,2026-12-03,2026-12-22,6080,OK
+ACTF,1218756,2026-12-03,2026-12-22,644,OK
+ADCI,40559,2026-12-03,2026-12-22,5787,OK
+ADIB,40917,2026-12-03,2026-12-22,7290,OK
+ADPC,40560,2026-12-03,2026-12-22,2523,OK
+ADRI,1052625,2026-12-03,2026-12-22,2821,OK
+AFDI,12894,2026-12-03,2026-12-22,6805,OK
+AFMC,12967,2026-12-03,2026-12-22,6840,OK
+AIDC,1233877,2026-12-03,2026-12-22,339,OK
+AIFI,40565,2026-12-03,2026-12-22,3382,OK
+AIH,40561,2026-12-03,2026-12-22,6218,OK
+AJWA,12862,2026-12-03,2026-12-22,4239,OK
+ALCN,40563,2026-12-03,2026-12-22,5165,OK
+ALEX,40564,2026-12-02,2026-12-22,4908,OK
+ALUM,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'EGAL', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Egypt Aluminum', 'link': '/equities/egypt-aluminum'}): [(5, 40587, 'EGAL', 'Egypt'), (0, 1217433, 'ALMS', 'United States'), (0, 39326, 'CENX', 'United States')]"
+ALXD,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AMOC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Alexandria Mineral Oils Company', 'link': '/equities/alx-mineral-oi'}): [(5, 12971, 'AMOC', 'Egypt'), (5, 12955, 'SPIN', 'Egypt'), (5, 12974, 'AXPH', 'Egypt')]"
+AMER,40567,2026-12-03,2026-12-22,3861,OK
+AMES,40568,2026-12-03,2026-12-22,2772,OK
+AMIA,40569,2026-12-03,2026-12-22,4061,OK
+AMII,40573,2026-12-03,2026-12-22,3934,OK
+AMOC,12971,2026-12-03,2026-12-22,5140,OK
+AMPI,1052615,2026-12-03,2026-12-22,3254,OK
+ANCC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'IB01', 'exchange': 'London', 'country': 'United Kingdom', 'name': 'iShares $ Treasury Bond 0-1yr UCITS ETF USD (Acc)', 'link': '/etfs/ishares-treasury-bond-0-1yr-ucits'}): [(0, 1123175, 'IB01', 'United Kingdom'), (0, 1221504, 'AVWS', 'Germany'), (0, 1227714, 'EUDF', 'Germany')]"
+APPC,40571,2026-12-02,2026-12-22,2076,OK
+APPF,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'APPF', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Appfolio Inc', 'link': '/equities/appfolio-inc'}): [(10, 955558, 'APPF', 'United States'), (0, 1233768, '1APPF', 'Italy'), (0, 1137290, '4P0', 'Germany')]"
+APSW,12863,2026-12-03,2026-12-22,7698,OK
+ARAB,960753,2026-12-03,2026-12-22,2720,OK
+ARCC,950023,2026-12-03,2026-12-22,3053,OK
+AREH,12897,2026-12-03,2026-12-22,4583,OK
+ASCM,12898,2026-12-03,2026-12-22,4781,OK
+ASPI,12884,2026-12-03,2026-12-22,4460,OK
+ATLC,1057138,2026-12-03,2026-12-22,2094,OK
+ATQA,40574,2026-12-03,2026-12-22,2914,OK
+AXPH,12974,2026-12-03,2026-12-22,5616,OK
+BIDI,1162330,2026-12-03,2026-12-22,3247,OK
+BIGP,1052617,2026-12-03,2026-12-22,3689,OK
+BINV,1073052,2026-12-03,2026-12-22,2560,OK
+BIOC,12975,2026-12-03,2026-12-22,4302,OK
+BONY,1233358,2026-12-03,2026-12-22,465,OK
+BQDC,1255621,2026-12-03,2026-12-22,39,OK
+BTFH,40576,2026-12-03,2026-12-22,3564,OK
+CAED,40577,2026-12-03,2026-12-22,2570,OK
+CANA,12977,2026-12-03,2026-12-22,6740,OK
+CCAP,12864,2026-12-03,2026-12-22,4112,OK
+CCRS,12900,2026-12-03,2026-12-22,4807,OK
+CEFM,12901,2026-12-03,2026-12-22,7244,OK
+CERA,40579,2026-12-03,2026-12-22,6052,OK
+CFGH,12969,2026-12-03,2026-12-22,4505,OK
+CICH,1075451,2026-12-03,2026-12-22,2093,OK
+CID,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'CID', 'exchange': 'Hanoi', 'country': 'Vietnam', 'name': 'Construction and Infrastructure Development JSC', 'link': '/equities/cinde'}): [(10, 41949, 'CID', 'Vietnam'), (5, 12964, 'ABUK', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+CIEB,12979,2026-12-03,2026-12-22,5790,OK
+CIRA,40580,2026-12-03,2026-12-22,3668,OK
+CLHO,985148,2026-12-03,2026-12-22,2584,OK
+CNFN,1121784,2026-12-03,2026-12-22,1720,OK
+COPR,12879,2026-12-03,2026-12-22,4365,OK
+COSG,12903,2026-12-03,2026-12-22,4521,OK
+CPCI,12981,2026-12-03,2026-12-22,6167,OK
+CPME,1233491,2026-12-03,2026-12-22,514,OK
+CRST,12866,2026-12-03,2026-12-22,4570,OK
+CSAG,12904,2026-12-03,2026-12-22,6943,OK
+DAPH,12905,2026-12-03,2026-12-22,6520,OK
+DCCC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'DCCCX', 'exchange': 'US Funds', 'country': 'United States', 'name': 'Nomura Small Cap Core Fund Class C', 'link': '/funds/delaware-small-cap-core-c'}): [(0, 1001163, 'DCCCX', 'United States'), (0, 20299, 'MLM', 'United States'), (0, 1256753, 'MLM1YUSAX', 'United States')]"
+DCRC,12906,2026-12-02,2026-12-22,4648,OK
+DEIN,12983,2026-12-03,2026-12-22,4789,OK
+DGTZ,1207928,2026-12-03,2026-12-22,902,OK
+DOMT,969108,2026-12-03,2026-12-22,2534,OK
+DSCW,40581,2026-12-03,2026-12-22,2154,OK
+DTPP,12908,2026-12-03,2026-12-22,3258,OK
+EALR,40582,2026-12-03,2026-12-22,3315,OK
+EASB,40583,2026-12-03,2026-12-22,3775,OK
+EAST,12986,2026-12-03,2026-12-22,7019,OK
+EBSC,40584,2026-12-03,2026-12-22,1633,OK
+ECAP,12909,2026-12-03,2026-12-22,6715,OK
+EDFM,12987,2026-12-03,2026-12-22,6660,OK
+EEII,40586,2026-12-03,2026-12-22,3405,OK
+EEP,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MIEG00000PEG', 'exchange': 'Global Indexes', 'country': 'Egypt', 'name': 'MSCI Egypt', 'link': '/indices/msci-egypt'}): [(5, 942917, 'MIEG00000PEG', 'Egypt'), (5, 40587, 'EGAL', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EFAC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 12992, 'EGCH', 'Egypt')]"
+EFIC,12910,2026-12-03,2026-12-22,7280,OK
+EFID,992622,2026-12-03,2026-12-22,2641,OK
+EFIH,1178529,2026-12-03,2026-12-22,1266,OK
+EGAL,40587,2026-12-03,2026-12-22,6111,OK
+EGAS,12989,2026-12-03,2026-12-22,5762,OK
+EGBE,12991,2026-12-03,2026-12-22,6438,OK
+EGCH,12992,2026-12-03,2026-12-22,6383,OK
+EGOTH,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SWDY', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Sewedy Electric Co SAE', 'link': '/equities/elsewedy-cable'}): [(5, 12888, 'SWDY', 'Egypt'), (5, 40586, 'EEII', 'Egypt'), (5, 12913, 'ELSH', 'Egypt')]"
+EGREF,1178526,2026-12-03,2026-12-22,972,OK
+EGS30AJ1C016-EGP,1052624,2026-12-02,2026-12-22,902,OK
+EGS3E071C013-EGP,12893,2026-12-02,2026-12-22,5445,OK
+EGS3I0S1C019,1052621,2026-12-03,2026-12-22,3080,OK
+EGS48271C018-EGP,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GAU/EGP', 'exchange': 'Real-time Currencies', 'country': 'Egypt', 'name': 'Gold Gram Egyptian Pound', 'link': '/currencies/gau-egp'}): [(5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt'), (5, 10082, 'SAR/EGP', 'Egypt')]"
+EGS65101C015,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'AIDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Arabia for Investment and Development SAE', 'link': '/equities/arabia-for-investment-and'}): [(5, 1233877, 'AIDC', 'Egypt'), (5, 40605, 'KWIN', 'Egypt'), (5, 12879, 'COPR', 'Egypt')]"
+EGS65621C012,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHDC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Palm Hills Development Company', 'link': '/equities/palm-hill-dev'}): [(5, 12883, 'PHDC', 'Egypt'), (5, 1233358, 'BONY', 'Egypt'), (5, 40580, 'CIRA', 'Egypt')]"
+EGS65861C014,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCDI', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Sixth of October Development and Investment Co SAE', 'link': '/equities/6th-oct-dev-in'}): [(5, 12880, 'OCDI', 'Egypt'), (5, 12917, 'GIHD', 'Egypt'), (5, 12960, 'UNIT', 'Egypt')]"
+EGS659O1C015,1052614,2026-12-02,2026-12-22,1913,OK
+EGS72L31C011,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PHTV', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Pyramisa Hotels', 'link': '/equities/pyramisa-hotel'}): [(5, 12993, 'PHTV', 'Egypt'), (0, 1238359, 'SOL/ARS', '')]"
+EGS924P1C013,,1990-01-01,2026-12-22,0,FAIL pair_id: لا توجد نتيجة بحث على Investing (آخر HTTP=200)
+EGSA,40588,2026-12-03,2026-12-22,5434,OK
+EGTS,12867,2026-12-03,2026-12-22,5393,OK
+EGWA,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELWA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Wadi for International and Investment Development SAE', 'link': '/equities/el-wadi-co.-for-touristic-invest'}): [(5, 40591, 'ELWA', 'Egypt'), (5, 40588, 'EGSA', 'Egypt'), (0, 1232836, 'EGHA', 'United States')]"
+EHDR,12911,2026-12-03,2026-12-22,4960,OK
+EITP,40589,2026-12-02,2026-12-22,1412,OK
+ELAB,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELAB', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'PMGC Holdings Inc', 'link': '/equities/elevai-labs'}): [(10, 1208682, 'ELAB', 'United States'), (5, 1215080, 'GAU/EGP', 'Egypt'), (5, 2122, 'USD/EGP', 'Egypt')]"
+ELEC,12869,2026-12-03,2026-12-22,7644,OK
+ELKA,12870,2026-12-03,2026-12-22,7213,OK
+ELNA,12912,2026-12-03,2026-12-22,4297,OK
+ELSH,12913,2026-12-03,2026-12-22,7898,OK
+ELWA,40591,2026-12-03,2026-12-22,3402,OK
+EMFD,960752,2026-12-03,2026-12-22,2789,OK
+ENGC,12914,2026-12-03,2026-12-22,6870,OK
+ENPI,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBEG', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'MB for Engineering and Contracting', 'link': '/equities/mb-engineering'}): [(5, 1052626, 'MBEG', 'Egypt'), (5, 12914, 'ENGC', 'Egypt'), (0, 31028, 'ENPH', 'United States')]"
+EOSB,40592,2026-12-03,2026-12-22,2559,OK
+EPCO,12872,2026-12-03,2026-12-22,5996,OK
+EPPK,40593,2026-12-03,2026-12-22,3961,OK
+ETEL,12874,2026-12-03,2026-12-22,5092,OK
+ETRS,12915,2026-12-03,2026-12-22,5072,OK
+EXPA,13001,2026-12-03,2026-12-22,7162,OK
+FAIT,13002,2026-12-03,2026-12-22,5065,OK
+FAITA,40594,2026-12-03,2026-12-22,5547,OK
+FERC,1162332,2026-12-03,2026-12-22,1175,OK
+FIRE,1162331,2026-12-03,2026-12-22,1811,OK
+FNAR,1052620,2026-12-03,2026-12-22,2174,OK
+FTNS,1208727,2026-12-03,2026-12-22,898,OK
+FWRY,1152800,2026-12-03,2026-12-22,1794,OK
+GBCO,12899,2026-12-03,2026-12-22,4580,OK
+GDWA,1178527,2026-12-03,2026-12-22,1266,OK
+GEOS,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GEOS', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Geospace Technologies Corporation', 'link': '/equities/oyo-geospace-corp'}): [(10, 16854, 'GEOS', 'United States'), (10, 1156838, 'GEOS', 'Norway'), (10, 16854, 'GEOS', 'United States')]"
+GGCC,12916,2026-12-03,2026-12-22,6964,OK
+GGRN,1226719,2026-12-03,2026-12-22,455,OK
+GIHD,12917,2026-12-03,2026-12-22,4560,OK
+GMCI,12919,2026-12-03,2026-12-22,4201,OK
+GOUR,1239871,2026-12-03,2026-12-22,224,OK
+GPIM,40590,2026-12-03,2026-12-22,3654,OK
+GPPL,40598,2026-12-03,2026-12-22,1140,OK
+GRCA,12920,2026-12-03,2026-12-22,3078,OK
+GROV,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'GROV', 'exchange': 'NYSE', 'country': 'United States', 'name': 'Grove Collaborative Holdings Inc', 'link': '/equities/virgin-group-acquisition'}): [(10, 1173563, 'GROV', 'United States'), (10, 1173563, 'GROV', 'United States'), (0, 1247592, 'GROVE/EUR', '')]"
+GSSC,13003,2026-12-03,2026-12-22,6881,OK
+GTEX,1212958,2026-12-03,2026-12-22,657,OK
+GTHE,12882,2026-12-02,2026-12-22,5163,OK
+GTWL,40599,2026-12-03,2026-12-22,2460,OK
+HBCO,1224792,2026-12-03,2026-12-22,549,OK
+HDBK,12921,2026-12-03,2026-12-22,6441,OK
+HDST,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'HDST', 'exchange': 'Tel Aviv', 'country': 'Israel', 'name': 'HBL Hadasit Bio Holdings Ltd', 'link': '/equities/hbl-hadasit-bio'}): [(10, 11873, 'HDST', 'Israel'), (0, 1166843, 'RMI', 'Canada')]"
+HELI,12922,2026-12-03,2026-12-22,6585,OK
+HRHO,12875,2026-12-03,2026-12-22,6313,OK
+IBCT,1162333,2026-12-03,2026-12-22,1680,OK
+ICFC,1052616,2026-12-03,2026-12-22,2931,OK
+ICID,12923,2026-12-03,2026-12-22,4226,OK
+ICLE,40601,2026-12-03,2026-12-22,798,OK
+IDRE,40602,2026-12-03,2026-12-22,3605,OK
+IEEC,950024,2026-12-03,2026-12-22,4675,OK
+IFAP,12925,2026-12-03,2026-12-22,4694,OK
+INEG,1052608,2026-12-03,2026-12-22,2535,OK
+INFI,40603,2026-12-03,2026-12-22,4298,OK
+IRAX,13006,2026-12-02,2026-12-22,5596,OK
+IRON,12926,2026-12-03,2026-12-22,7295,OK
+ISMA,12927,2026-12-03,2026-12-22,4467,OK
+ISMQ,1174541,2026-12-03,2026-12-22,1355,OK
+ISPH,1056341,2026-12-03,2026-12-22,2195,OK
+JUFO,40604,2026-12-03,2026-12-22,3929,OK
+KABO,12928,2026-12-03,2026-12-22,6506,OK
+KNGC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'KNGC', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Brompton Canadian Cash Flow Kings ETF', 'link': '/etfs/kngc'}): [(10, 1217213, 'KNGC', 'Canada'), (5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt')]"
+KORA,1244005,2026-12-03,2026-12-22,491,OK
+KRDI,1184823,2026-12-03,2026-12-22,1207,OK
+KWIN,40605,2026-12-03,2026-12-22,3004,OK
+KZPC,13008,2026-12-03,2026-12-22,5819,OK
+LCSW,12929,2026-12-03,2026-12-22,4406,OK
+LKGP,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'LKSP', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Lake Superior Acquisition Corp', 'link': '/equities/lake-superior-acquisition'}): [(0, 1236565, 'LKSP', 'United States'), (0, 1235225, 'LKSPU', 'United States'), (0, 32414, '0KGP', 'United Kingdom')]"
+LUTS,1203038,2026-12-03,2026-12-22,990,OK
+MAAL,1171365,2026-12-03,2026-12-22,2458,OK
+MASR,12932,2026-12-03,2026-12-22,7314,OK
+MBEG,1052626,2026-12-03,2026-12-22,2222,OK
+MBSC,12965,2026-12-03,2026-12-22,6237,OK
+MCQE,12966,2026-12-03,2026-12-22,6281,OK
+MCRO,1185538,2026-12-03,2026-12-22,1276,OK
+MEGM,40608,2026-12-03,2026-12-22,699,OK
+MENA,12930,2026-12-03,2026-12-22,6330,OK
+MEPA,40609,2026-12-03,2026-12-22,3641,OK
+MFPC,997882,2026-12-03,2026-12-22,2575,OK
+MFSC,12968,2026-12-03,2026-12-22,6303,OK
+MHOT,12970,2026-12-03,2026-12-22,6081,OK
+MICH,12931,2026-12-03,2026-12-22,7807,OK
+MILS,12972,2026-12-03,2026-12-22,7295,OK
+MIPH,40610,2026-12-03,2026-12-22,2779,OK
+MISR,1180464,2026-12-03,2026-12-22,1332,OK
+MITR,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MITR', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Mitrajaya Holdings Bhd', 'link': '/equities/mitrajaya-holdings-bhd'}): [(10, 950418, 'MITR', 'Malaysia'), (5, 1257463, 'MLIC', 'Egypt'), (5, 997882, 'MFPC', 'Egypt')]"
+MLIC,1257463,2026-12-03,2026-12-22,190,OK
+MMAT,40611,2026-12-03,2026-12-22,2914,OK
+MMHC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SWDY', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Sewedy Electric Co SAE', 'link': '/equities/elsewedy-cable'}): [(5, 12888, 'SWDY', 'Egypt'), (5, 40586, 'EEII', 'Egypt'), (5, 12913, 'ELSH', 'Egypt')]"
+MOED,1052619,2026-12-03,2026-12-22,3163,OK
+MOIL,12876,2026-12-03,2026-12-22,4507,OK
+MOIN,12973,2026-12-03,2026-12-22,5430,OK
+MOSC,12933,2026-12-03,2026-12-22,4562,OK
+MPCI,40612,2026-12-03,2026-12-22,4962,OK
+MPCO,12934,2026-12-03,2026-12-22,4808,OK
+MPRC,12877,2026-12-03,2026-12-22,6596,OK
+MTIE,1010530,2026-12-03,2026-12-22,2417,OK
+NAHO,12935,2026-12-03,2026-12-22,4759,OK
+NAMI,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NAMI', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Jinxin Technology Holding Co', 'link': '/equities/jinxin-tech-holding'}): [(10, 1221877, 'NAMI', 'United States'), (0, 1232077, 'NAMM', 'United States'), (0, 1203309, 'STXNAMJ', 'South Africa')]"
+NAPR,1233747,2026-12-03,2026-12-22,690,OK
+NARE,40622,2026-12-03,2026-12-22,3059,OK
+NBCC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NBCC', 'exchange': 'NSE', 'country': 'India', 'name': 'NBCC India Ltd', 'link': '/equities/national-bu'}): [(10, 100271, 'NBCC', 'India'), (0, 945196, '534309', 'India'), (0, 993110, 'IKHC', 'Iraq')]"
+NBKE,40636,2026-12-02,2026-12-22,5776,OK
+NCCW,12937,2026-12-03,2026-12-22,5715,OK
+NCGC,12938,2026-12-02,2026-12-22,2345,OK
+NDRL,40615,2026-12-03,2026-12-22,783,OK
+NEDA,12940,2026-12-03,2026-12-22,4791,OK
+NFCI,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'NFCI', 'exchange': 'Oman', 'country': 'Oman', 'name': 'National Finance Co SAOG', 'link': '/equities/natl-finance'}): [(10, 13473, 'NFCI', 'Oman'), (5, 12964, 'ABUK', 'Egypt')]"
+NHPS,40616,2026-12-03,2026-12-22,3316,OK
+NINH,12941,2026-12-03,2026-12-22,3508,OK
+NIPH,12980,2026-12-03,2026-12-22,5097,OK
+NMIN,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ELNA', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'El Nasr for Manufacturing Agricultural Crops SAE', 'link': '/equities/el-naser-agr-c'}): [(5, 12912, 'ELNA', 'Egypt'), (5, 12928, 'KABO', 'Egypt'), (0, 8874, 'NQH27', 'United States')]"
+OBRI,40618,2026-12-03,2026-12-22,3279,OK
+OCAP,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'OCAP', 'exchange': 'Jakarta', 'country': 'Indonesia', 'name': 'Onix Capital Tbk', 'link': '/equities/onix-capital'}): [(10, 101249, 'OCAP', 'Indonesia'), (0, 1200505, 'OCAPP', 'Canada'), (0, 24393, 'NOG', 'United States')]"
+OCDI,12880,2026-12-03,2026-12-22,6660,OK
+OCPH,40619,2026-12-03,2026-12-22,1299,OK
+ODIN,12892,2026-12-03,2026-12-22,6004,OK
+OFH,1170419,2026-12-03,2026-12-22,1420,OK
+OIH,40621,2026-12-03,2026-12-22,3624,OK
+OLFI,994418,2026-12-03,2026-12-22,2325,OK
+ORAS,1243637,2026-12-03,2026-12-22,316,OK
+ORHD,40620,2026-12-03,2026-12-22,5093,OK
+ORWE,12943,2026-12-03,2026-12-22,6773,OK
+PACH,12988,2026-12-02,2026-12-22,6765,OK
+PHAR,12990,2026-12-03,2026-12-22,7044,OK
+PHDC,12883,2026-12-03,2026-12-22,4507,OK
+PHGC,1212435,2026-12-03,2026-12-22,708,OK
+PHTV,12993,2026-12-03,2026-12-22,4190,OK
+PMSC,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'PKX', 'exchange': 'NYSE', 'country': 'United States', 'name': 'POSCO ADR', 'link': '/equities/posco'}): [(0, 21260, 'PKX', 'United States'), (0, 1208682, 'ELAB', 'United States'), (0, 20267, 'MSM', 'United States')]"
+POCO,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': '300811', 'exchange': 'Shenzhen', 'country': 'China', 'name': 'Poco Holding\xa0Co Ltd', 'link': '/equities/poco-holding-co-ltd'}): [(0, 1156245, '300811', 'China'), (0, 995723, 'SAC', 'Vietnam'), (0, 976502, 'SGP', 'Vietnam')]"
+POUL,12945,2026-12-03,2026-12-22,5994,OK
+PRCL,12946,2026-12-03,2026-12-22,5800,OK
+PRDC,1178528,2026-12-03,2026-12-22,1265,OK
+PRMH,12994,2026-12-03,2026-12-22,4051,OK
+QNBE,12982,2026-12-03,2026-12-22,6995,OK
+RACC,1036884,2026-12-03,2026-12-22,2088,OK
+RAKT,12947,2026-12-03,2026-12-22,7007,OK
+RAYA,12948,2026-12-03,2026-12-22,5173,OK
+RKAZ,1052611,2026-12-03,2026-12-22,2231,OK
+RMDA,1156268,2026-12-03,2026-12-22,1718,OK
+RMTV,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'ROTO', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Rowad Tourism Co SAE', 'link': '/equities/rowad-tourism'}): [(5, 12949, 'ROTO', 'Egypt'), (0, 960393, 'RMT', 'United States'), (0, 1239503, 'CMTV', 'United States')]"
+ROTO,12949,2026-12-03,2026-12-22,4443,OK
+RREI,40623,2026-12-03,2026-12-22,4491,OK
+RTVC,12885,2026-12-03,2026-12-22,4840,OK
+RUBX,12950,2026-12-03,2026-12-22,4376,OK
+SAIB,12996,2026-12-03,2026-12-22,1267,OK
+SAUD,12951,2026-12-03,2026-12-22,6448,OK
+SCEM,12998,2026-12-03,2026-12-22,6263,OK
+SCFM,12999,2026-12-03,2026-12-22,6040,OK
+SCTS,40625,2026-12-03,2026-12-22,3296,OK
+SDTI,40626,2026-12-03,2026-12-22,4828,OK
+SEIG,13000,2026-12-03,2026-12-22,3928,OK
+SIEG,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SIEG', 'exchange': 'Karachi', 'country': 'Pakistan', 'name': 'Siemens Pakistan Engineering Co Ltd', 'link': '/equities/siemens-eng.'}): [(10, 104027, 'SIEG', 'Pakistan'), (10, 17362, 'SIEG', 'Hungary'), (10, 1161763, 'SIEG', 'Romania')]"
+SINA,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SINA', 'exchange': 'Kuala Lumpur', 'country': 'Malaysia', 'name': 'Sinaran Advance Group Bhd', 'link': '/equities/k-star-sports-ltd'}): [(10, 950374, 'SINA', 'Malaysia'), (5, 12998, 'SCEM', 'Egypt'), (5, 12998, 'SCEM', 'Egypt')]"
+SIPC,992995,2026-12-03,2026-12-22,2983,OK
+SKPC,12886,2026-12-03,2026-12-22,5213,OK
+SMFR,12953,2026-12-03,2026-12-22,5009,OK
+SMPP,40631,2026-12-02,2026-12-22,2886,OK
+SNFC,12954,2026-12-03,2026-12-22,4578,OK
+SNFI,992996,2026-12-02,2026-12-22,1835,OK
+SPHT,40632,2026-12-03,2026-12-22,731,OK
+SPIN,12955,2026-12-03,2026-12-22,6550,OK
+SPMD,1129365,2026-12-03,2026-12-22,1864,OK
+SPRK,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'SPRK', 'exchange': 'CSE', 'country': 'Canada', 'name': 'Spark Energy Minerals Inc', 'link': '/equities/maxtech-ventures'}): [(10, 1166306, 'SPRK', 'Canada'), (0, 1121138, 'SMOF', 'Iraq')]"
+SUCE,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'MBSC', 'exchange': 'Egypt', 'country': 'Egypt', 'name': 'Misr Beni Suef Cement', 'link': '/equities/misr-beni-suef-cement'}): [(5, 12965, 'MBSC', 'Egypt'), (0, 1161716, 'ELEL', 'Romania'), (0, 1110976, '0P0000YK3E', 'Brazil')]"
+SUGR,12956,2026-12-03,2026-12-22,5198,OK
+SVCE,12887,2026-12-03,2026-12-22,6156,OK
+SWDY,12888,2026-12-03,2026-12-22,4958,OK
+TALM,1172876,2026-12-03,2026-12-22,1390,OK
+TANM,1174905,2026-12-03,2026-12-22,1334,OK
+TAQA,1204783,2026-12-03,2026-12-22,859,OK
+TMGH,12889,2026-12-03,2026-12-22,4613,OK
+TORA,13004,2026-12-02,2026-12-22,6346,OK
+TOUR,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'TOUR', 'exchange': 'NASDAQ', 'country': 'United States', 'name': 'Tuniu Corp ADR', 'link': '/equities/tuniu-corp'}): [(10, 101924, 'TOUR', 'United States'), (5, 12949, 'ROTO', 'Egypt'), (5, 40626, 'SDTI', 'Egypt')]"
+TRTO,12957,2026-12-03,2026-12-22,3960,OK
+TWSA,1236741,2026-12-03,2026-12-22,481,OK
+TYCN,40570,2026-12-03,2026-12-22,3075,OK
+UBEE,1224080,2026-12-03,2026-12-22,527,OK
+UEFM,13005,2026-12-03,2026-12-22,6601,OK
+UEGC,12890,2026-12-03,2026-12-22,6623,OK
+UNIP,12959,2026-12-03,2026-12-22,5411,OK
+UNIT,12960,2026-12-03,2026-12-22,7541,OK
+UPMS,1162335,2026-12-03,2026-12-22,1593,OK
+UTOP,1052618,2026-12-03,2026-12-22,2426,OK
+VALU,1232685,2026-12-03,2026-12-22,387,OK
+VERT,1052623,2026-12-03,2026-12-22,1512,OK
+VLMR,12868,2026-12-03,2026-12-22,6699,OK
+VLMRA,1178525,2026-12-03,2026-12-22,1280,OK
+WATP,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'WATP', 'exchange': 'TSXV', 'country': 'Canada', 'name': 'Whatcom Capital II Corp', 'link': '/equities/whatcom-capital-ii'}): [(10, 1184557, 'WATP', 'Canada'), (0, 950763, '300013', 'China'), (0, 100693, '600540', 'China')]"
+WCDF,13007,2026-12-03,2026-12-22,6880,OK
+WKOL,40638,2026-12-03,2026-12-22,3219,OK
+YAYT,,1990-01-01,2026-12-22,0,"FAIL pair_id: نتائج البحث غير واثقة (الأعلى {'symbol': 'BTE', 'exchange': 'Toronto', 'country': 'Canada', 'name': 'Baytex Energy Corp', 'link': '/equities/baytex-energy'}): [(0, 24479, 'BTE', 'Canada'), (0, 1178932, 'PAYTM', 'India'), (0, 1256611, 'YANT', 'United States')]"
+ZEOT,12961,2026-12-03,2026-12-22,7230,OK
+ZMID,12962,2026-12-03,2026-12-22,4228,OK

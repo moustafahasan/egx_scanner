@@ -1,0 +1,52 @@
+﻿symbol,name,data_date,close,entry_date,entry,sl_now,tp1,tp2,tp3,bars_in_trade,pl_pct,tp1_hit,tp2_hit,deadline_warn,entry_rvol,entry_delta_ratio,entry_risk_pct,via_wae,via_whale_vol,data_warn,stale
+DCRC,Delta Construction & Rebuilding Co.,2026-12-21,55.0,2026-12-21,55.0,41.622,76.645,90.023,103.401,1,0.0,False,False,False,3.94,5.54,24.3,False,True,False,False
+ACGC,Arab Cotton Ginning Co.,2026-12-22,13.22,2026-11-12,14.03,12.876,15.897,17.051,18.205,29,-5.77,False,False,False,1.01,4.27,8.2,True,False,False,False
+AFDI,Alahly For Development & Investment,2026-12-22,48.0,2026-11-30,50.0,44.572,58.783,64.211,69.639,17,-4.0,False,False,False,7.42,116.88,10.9,False,True,False,False
+AFMC,Alexandria Flour Mills Co.,2026-12-22,121.5,2026-11-03,132.0,106.55,173.177,198.627,224.077,36,-7.95,False,False,True,3.35,28.9,19.3,False,True,False,False
+AIFI,Atlas for Investment & Food Industries SAE,2026-12-22,2.82,2026-11-08,2.13,2.13,2.588,2.872,3.155,33,32.39,True,False,False,2.04,3.43,13.3,False,True,False,False
+AIH,Arabia Investments Holding SAE,2026-12-22,0.787,2026-10-19,0.794,0.687,0.968,1.075,1.182,47,-0.88,False,False,True,0.72,23.25,13.5,True,False,False,False
+ALCN,Alexandria Containers & Goods,2026-12-22,29.26,2026-10-27,31.47,28.041,37.018,40.446,43.875,41,-7.02,False,False,True,0.54,3.22,10.9,True,False,False,False
+APPC,Advanced Pharmaceutical Packaging Co.,2026-12-21,1.16,2026-11-30,1.34,1.029,1.843,2.153,2.464,7,-13.43,False,False,False,2.95,41.45,23.2,False,True,False,False
+ARAB,Arab Developers Holding,2026-12-22,0.306,2026-11-15,0.262,0.262,0.297,0.319,0.341,28,16.79,True,False,False,1.14,1.96,8.4,True,False,False,False
+CAED,Cairo Educational Services,2026-12-22,91.99,2026-11-03,99.24,79.478,131.214,150.976,170.738,36,-7.31,False,False,True,5.64,28.84,19.9,False,True,False,False
+CIRA,Cairo For Investment And Real Estate Developments -CIRA Education,2026-12-22,36.5,2026-11-16,39.5,35.842,45.418,49.075,52.733,27,-7.59,False,False,False,4.47,11.26,9.3,True,True,False,False
+CPME,Catalyst Partners Middle East,2026-12-22,36.0,2026-10-26,33.89,26.168,46.385,54.107,61.829,42,6.23,False,False,True,2.23,2.87,22.8,True,True,False,False
+EEII,El Arabia Engineering Industries,2026-12-22,1.93,2026-11-09,2.12,1.852,2.553,2.821,3.089,32,-8.96,False,False,True,4.75,11.78,12.6,False,True,False,False
+EFID,Edita Food Industries SAE,2026-12-22,21.51,2026-11-16,20.66,19.116,23.159,24.703,26.247,27,4.11,False,False,False,3.08,13.33,7.5,False,True,False,False
+EGBE,Egyptian Gulf Bank,2026-12-22,0.495,2026-12-21,0.5,0.483,0.527,0.544,0.561,2,-1.0,False,False,False,3.01,9.6,3.4,False,True,False,False
+EGS30AJ1C016-EGP,International Dry Ice Co.,2026-12-21,13.0,2026-12-14,16.0,11.392,23.455,28.062,32.67,3,-18.75,False,False,False,1.36,28.81,28.8,True,False,False,False
+EGS3I0S1C019,Future Care For Medical Industries,2026-12-22,8.39,2026-11-05,8.51,7.598,9.986,10.898,11.81,34,-1.41,False,False,True,1.57,3.61,10.7,True,False,False,False
+ELNA,El Nasr for Manufacturing Agricultural Crops,2026-12-21,41.28,2026-11-01,39.66,35.944,45.672,49.387,53.103,37,4.08,False,False,True,2.78,6.98,9.4,True,True,False,False
+EMFD,Emaar Misr for Development SAE,2026-12-22,12.15,2026-12-14,12.36,11.578,13.625,14.407,15.189,7,-1.7,False,False,False,0.54,6.66,6.3,True,False,False,False
+ETRS,Egyptian Transport And Commercial Services Co. (Egytrans Nosco),2026-12-22,11.6,2026-10-26,10.34,9.315,11.998,13.023,14.048,42,12.19,False,False,True,2.45,31.96,9.9,False,True,False,False
+FAIT,Faisal Islamic Bank of Egypt,2026-12-22,47.0,2026-10-20,43.81,43.81,49.684,53.315,56.946,46,7.28,True,False,False,0.92,5.64,8.3,True,False,False,False
+HDBK,Housing & Development Bank,2026-12-22,94.4,2026-10-25,103.66,91.327,123.614,135.947,148.28,43,-8.93,False,False,True,2.23,52.6,11.9,False,True,False,False
+ICFC,International Co. for Fertilizers & Chemicals,2026-12-22,28.3,2026-10-27,20.71,20.71,25.455,28.387,31.319,41,36.65,True,True,False,0.78,3.24,14.2,True,False,False,False
+INFI,Ismailia National Food Industries,2026-12-22,142.66,2026-11-12,147.88,129.068,178.318,197.13,215.942,29,-3.53,False,False,False,6.84,49.13,12.7,False,True,False,False
+KABO,El Nasr Clothing & Textiles Co.,2026-12-22,7.9,2026-11-23,7.4,6.497,8.86,9.763,10.666,22,6.76,False,False,False,1.93,10.08,12.2,False,True,False,False
+MIPH,Minapharm Pharmaceuticals,2026-12-22,750.0,2026-11-17,799.36,719.191,929.073,1009.241,1089.41,26,-6.17,False,False,False,2.11,28.04,10.0,False,True,False,False
+MMAT,Marsa Marsa Alam for Tourism Development,2026-12-22,5.81,2026-11-10,4.93,4.31,5.934,6.554,7.175,31,17.85,False,False,True,1.2,1.86,12.6,True,False,False,False
+MOIL,Maridive & Oil Services SAE,2026-12-22,0.676,2026-11-10,0.671,0.639,0.723,0.755,0.787,31,0.75,False,False,True,2.73,6.53,4.8,False,True,False,False
+MOSC,Misr Oils & Soap Co.,2026-12-22,281.0,2026-11-19,295.73,254.48,362.472,403.721,444.971,24,-4.98,False,False,False,6.58,19.14,13.9,False,True,False,False
+MPCO,Mansourah Poultry Co.,2026-12-22,2.17,2026-12-10,2.21,1.978,2.585,2.817,3.049,9,-1.81,False,False,False,2.83,17.41,10.5,False,True,False,False
+SAUD,Al Baraka Bank Egypt,2026-12-22,23.1,2026-12-17,23.39,21.734,26.069,27.725,29.381,4,-1.24,False,False,False,0.69,1.92,7.1,True,False,False,False
+SDTI,Sharm Dreams Co. for Tourism Investment,2026-12-22,85.11,2026-11-03,86.07,77.816,99.425,107.679,115.933,36,-1.12,False,False,True,2.41,21.33,9.6,True,True,False,False
+SNFC,Sharkia National Food,2026-12-22,12.4,2026-10-29,10.81,10.81,12.097,12.893,13.689,39,14.71,True,False,False,2.28,5.23,7.4,False,True,False,False
+SUGR,Delta Sugar,2026-12-22,52.8,2026-12-10,55.33,50.875,62.538,66.992,71.447,9,-4.57,False,False,False,1.04,1.68,8.1,True,False,False,False
+TALM,Taaleem Management Services S.A.E,2026-12-22,19.45,2026-11-09,21.01,18.626,24.867,27.25,29.634,32,-7.43,False,False,True,2.09,5.5,11.3,True,True,False,False
+TRTO,TransOceans Tours,2026-12-22,0.06,2026-10-20,0.065,0.055,0.082,0.092,0.102,46,-7.69,False,False,True,0.36,2.4,15.8,True,False,False,False
+TWSA,Tawasoa Factoring,2026-12-22,8.15,2026-12-21,8.0,7.091,9.47,10.379,11.288,2,1.88,False,False,False,2.06,6.38,11.4,True,True,False,False
+ZEOT,Extracted Oils & Derivatives Co.,2026-12-22,13.13,2026-11-19,12.92,11.16,15.767,17.527,19.287,24,1.63,False,False,False,4.78,19.06,13.6,False,True,False,False
+ALEX,Alexandria Cement Co.,2026-12-21,18.77,2026-04-15,16.25,16.25,20.975,23.896,26.816,71,15.51,True,True,False,3.35,34.09,18.0,False,True,False,True
+CANA,Suez Canal Bank SAE,2026-12-22,30.55,2026-04-15,25.153,16.284,39.504,48.373,57.242,170,21.46,False,False,True,2.68,2.68,35.3,True,True,True,True
+EFIH,e-finance for Digital and Financial Investments S.A.E.,2026-12-22,24.1,2026-03-05,20.0,20.0,23.49,25.648,27.805,195,20.5,True,True,False,1.29,146.77,10.8,True,False,False,True
+EGSA,Egyptian Satellite Co.,2026-12-21,8.92,2026-05-19,8.49,8.49,9.129,9.524,9.919,147,5.06,True,False,False,0.83,4.31,4.7,True,False,False,True
+EITP,Egyptian International Tourism Projects,2026-12-21,7.65,2024-10-23,14.0,4.965,28.619,37.654,46.689,214,-45.36,False,False,True,0.51,2.72,64.5,True,False,True,True
+FAITA,Faisal Islamic Bank of Egypt,2026-12-22,1.02,2026-09-01,0.99,0.99,1.029,1.053,1.077,80,3.03,True,False,False,0.92,7.86,2.4,True,False,False,True
+GTEX,G-TEX for Commercial and Industrial Investments S.A.E,2026-12-21,0.041,2026-07-28,0.037,0.037,0.042,0.045,0.048,103,10.81,True,True,False,3.04,8.48,8.5,True,True,False,True
+IBCT,International Business Corp. for Trading & Agencies,2026-12-22,9.93,2025-08-04,8.96,8.96,12.988,15.478,17.968,343,10.83,True,True,False,0.75,6.0,27.8,True,False,False,True
+ICID,International Company for Investment & Development,2026-12-22,18.99,2026-08-20,16.69,14.546,20.159,22.304,24.448,87,13.78,False,False,True,1.25,1.72,12.8,True,False,False,True
+IRAX,El Ezz Aldekhela Steel-Alexandria,2026-12-21,1250.0,2024-12-11,1250.0,931.526,1765.291,2083.764,2402.238,201,0.0,False,False,True,6.96,20.49,25.5,False,True,False,True
+NCGC,Nile Cotton Ginning,2026-12-21,52.0,2026-04-29,56.0,44.785,74.146,85.361,96.576,66,-7.14,False,False,True,1.75,5.02,20.0,True,False,False,True
+ORHD,Orascom Development Egypt (S.A.E),2026-12-22,10.1,2026-04-15,8.951,3.602,17.605,22.954,28.302,170,12.84,False,False,True,2.83,21.7,59.8,True,True,True,True
+TYCN,Tycoon Holding Company For Financial Investments,2026-12-22,12.8,2026-04-15,13.362,-11.687,53.891,78.94,103.989,170,-4.21,False,False,True,6.18,24.17,187.5,True,True,True,True
