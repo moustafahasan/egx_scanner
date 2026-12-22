@@ -2909,6 +2909,10 @@ if VIEW == "whale":
     except Exception as _wh_import_err:
         whs = None
         st.error(f"ملف whale_hunter_screener.py غير موجود جنب التطبيق ({_wh_import_err}). ارفعه في نفس الريبو/المجلد مع egx_scanner.py عشان الصفحة تشتغل.")
+    try:
+        import egx_history as egxh
+    except Exception:
+        egxh = None
 
     if whs is not None:
         try:
@@ -2923,17 +2927,18 @@ if VIEW == "whale":
         except Exception:
             _wh_names = {}
 
-        _wh_options = (["CSV محلي (egx_daily_csv)"] if _wh_csv_files else []) + ["Yahoo Finance مباشر"]
+        _wh_options = (["CSV محلي — Investing (egx_daily_csv)"] if _wh_csv_files else []) + ["مباشر Mubasher (مصدر حي لكل الأسهم)"]
         _wh_source = st.radio("مصدر بيانات السكرينر:", _wh_options, horizontal=True)
-        if _wh_source.startswith("Yahoo"):
-            st.caption("وضع Yahoo مناسب للنسخة السحابية لكنه أبطأ (تنزيل كل رمز على حدة) وقد تنقص تغطيته لبعض الأسهم الصغيرة. وضع CSV أسرع ويعتمد على تحديثك المحلي بـ investing_downloader.py.")
+        if _wh_source.startswith("مباشر"):
+            st.caption("وضع مباشر بيجيب التاريخ اليومي الكامل لكل سهم من mubasher.info (الأسعار الخام المتداولة فعليًا، تغطية ~87% من رموز TradingView؛ الرموز غير المتاحة هناك بتتخطى). وضع CSV مصدره Investing المحلي المحدث بـ investing_downloader.py وهو الأسرع محليًا.")
 
         if st.button("▶️ تشغيل سكرينر صياد الحيتان", width="stretch"):
-            _wh_new, _wh_act, _wh_exc, _wh_scanned = [], [], [], 0
+            _wh_new, _wh_act, _wh_exc, _wh_scanned, _wh_attempted = [], [], [], 0, 0
             with st.spinner("جاري فحص السوق بمنطق V9.1 ..."):
                 if _wh_source.startswith("CSV"):
                     for _wh_p in _wh_csv_files:
                         _wh_sym = os.path.splitext(os.path.basename(_wh_p))[0]
+                        _wh_attempted += 1
                         try:
                             _wh_d = whs.load_csv(_wh_p)
                         except Exception:
@@ -2942,33 +2947,44 @@ if VIEW == "whale":
                         _wh_row = whs.screen_row(_wh_sym, _wh_d, _wh_names)
                         if _wh_row:
                             whs.partition_row(_wh_row, (_wh_new, _wh_act, _wh_exc))
+                elif egxh is None:
+                    st.error("موديول egx_history.py (مصدر مباشر) غير موجود جنب التطبيق — ارفعه مع باقي ملفات V11.5.")
                 else:
-                    _wh_syms = sorted(_wh_names.keys()) or [os.path.splitext(os.path.basename(p))[0] for p in _wh_csv_files] or sorted(EGX_ARABIC_NAMES.keys())
-                    for _wh_sym in _wh_syms:
+                    _wh_syms = sorted(
+                        {str(s).upper().replace(".CA", "") for s in (raw_egx_tv_map or {}).keys()}
+                        | set(_wh_names.keys())
+                        | set(EGX_ARABIC_NAMES.keys())
+                        | {os.path.splitext(os.path.basename(p))[0] for p in _wh_csv_files}
+                    )
+                    _wh_syms = [s for s in _wh_syms if egxh.is_egx_symbol(s)]
+                    _wh_prog = st.progress(0, text=f"جلب تاريخ مباشر لـ 0/{len(_wh_syms)} رمز ...")
+                    for _wh_i, _wh_sym in enumerate(_wh_syms):
+                        _wh_attempted += 1
+                        _wh_prog.progress((_wh_i + 1) / max(len(_wh_syms), 1), text=f"جلب تاريخ مباشر {_wh_i + 1}/{len(_wh_syms)}: {_wh_sym}")
                         try:
-                            _wh_raw = yf.download(f"{_wh_sym}.CA", period="5y", interval="1d", progress=False, auto_adjust=False, threads=False)
+                            _wh_raw = egxh.fetch_ohlcv(_wh_sym)
                             if _wh_raw is None or _wh_raw.empty:
                                 continue
-                            if isinstance(_wh_raw.columns, pd.MultiIndex):
-                                _wh_raw.columns = _wh_raw.columns.get_level_values(0)
-                            _wh_raw = _wh_raw.reset_index().rename(columns={"index": "Date"})
-                            _wh_d = whs.add_indicators(_wh_raw)
+                            _wh_d = whs.add_indicators(_wh_raw.reset_index().rename(columns={"index": "Date"}))
                         except Exception:
                             continue
                         _wh_scanned += 1
                         _wh_row = whs.screen_row(_wh_sym, _wh_d, _wh_names)
                         if _wh_row:
                             whs.partition_row(_wh_row, (_wh_new, _wh_act, _wh_exc))
-            st.session_state["whale_screen_result"] = (_wh_new, _wh_act, _wh_exc, _wh_scanned)
+                    _wh_prog.empty()
+            st.session_state["whale_screen_result"] = (_wh_new, _wh_act, _wh_exc, _wh_scanned, _wh_attempted)
 
         if "whale_screen_result" in st.session_state:
-            _wh_new, _wh_act, _wh_exc, _wh_scanned = st.session_state["whale_screen_result"]
+            _wh_new, _wh_act, _wh_exc, _wh_scanned, _wh_attempted = st.session_state["whale_screen_result"]
             _w1, _w2, _w3, _w4 = st.columns(4)
             _w1.markdown(f'<div class="kpi-card"><div class="kpi-label">🔎 أسهم مفحوصة</div><div class="kpi-val">{_wh_scanned}</div></div>', unsafe_allow_html=True)
             _w2.markdown(f'<div class="kpi-card" style="border-top-color:#22C55E;"><div class="kpi-label">🚀 إشارات جديدة</div><div class="kpi-val txt-green">{len(_wh_new)}</div></div>', unsafe_allow_html=True)
             _w3.markdown(f'<div class="kpi-card"><div class="kpi-label">📌 صفقات نشطة (≤60 شمعة)</div><div class="kpi-val">{len(_wh_act)}</div></div>', unsafe_allow_html=True)
             _w4.markdown(f'<div class="kpi-card" style="border-top-color:#FACC15;"><div class="kpi-label">⏸️ مستبعدة (قديمة/جودة بيانات)</div><div class="kpi-val txt-gold">{len(_wh_exc)}</div></div>', unsafe_allow_html=True)
             st.write("")
+            if _wh_attempted > _wh_scanned:
+                st.caption(f"تمت محاولة جلب {_wh_attempted} رمز، ونجح جلب بيانات {_wh_scanned} (الباقي غير متاح على المصدر المختار وتم تخطيه).")
 
             st.markdown("#### 🚀 إشارات جديدة على آخر شمعة")
             if _wh_new:
@@ -3002,11 +3018,13 @@ if VIEW == "whale":
             try:
                 if os.path.exists(_wh_bt_path):
                     _wh_bt_d = whs.load_csv(_wh_bt_path)
-                else:
-                    _wh_bt_raw = yf.download(f"{_wh_bt_sym}.CA", period="5y", interval="1d", progress=False, auto_adjust=False, threads=False)
-                    if isinstance(_wh_bt_raw.columns, pd.MultiIndex):
-                        _wh_bt_raw.columns = _wh_bt_raw.columns.get_level_values(0)
+                elif egxh is not None:
+                    _wh_bt_raw = egxh.fetch_ohlcv(_wh_bt_sym)
+                    if _wh_bt_raw is None or _wh_bt_raw.empty:
+                        raise RuntimeError(f"لا توجد بيانات تاريخ لهذا الرمز على مباشر: {_wh_bt_sym}")
                     _wh_bt_d = whs.add_indicators(_wh_bt_raw.reset_index().rename(columns={"index": "Date"}))
+                else:
+                    raise RuntimeError("لا CSV محلي ولا موديول egx_history.py متاح لهذا الرمز")
                 _wh_trades, _wh_open = whs.simulate(_wh_bt_d)
                 _wh_tdf = whs.trade_returns(_wh_trades, 0.0016)
                 _wh_summ = whs.summarize(_wh_bt_sym, _wh_tdf)
