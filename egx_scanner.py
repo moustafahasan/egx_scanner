@@ -2903,6 +2903,24 @@ if VIEW == "lab":
 if VIEW == "whale":
     st.markdown("### 🦅 EGX Whale Hunter V9.1 — سكرينر إشارة الشراء الأصلية")
     st.caption("نفس شروط مؤشرك على TradingView بالحرف: اختراق TC + سيولة حوت أو انفجار WAE + انفجار دلتا بمتوسط موجب + إغلاق فوق EMA200. الدخول عند إغلاق شمعة الإشارة، الوقف 2×ATR14، والأهداف 1.618R / 2.618R / 3.618R.")
+    # Display-only Arabic headers (underlying DB keys stay English for CSV download)
+    _wh_col_labels = {
+        "symbol": "الرمز", "name": "اسم الشركة", "data_date": "تاريخ البيانات",
+        "close": "آخر سعر", "entry_date": "تاريخ الدخول", "entry": "سعر الدخول",
+        "sl_now": "الوقف الحالي", "tp1": "الهدف الأول", "tp2": "الهدف الثاني",
+        "tp3": "الهدف الثالث", "bars_in_trade": "شموع في الصفقة",
+        "pl_pct": "الربح/الخسارة %", "tp1_hit": "تحقق الهدف الأول",
+        "tp2_hit": "تحقق الهدف الثاني", "deadline_warn": "تحذير المهلة",
+        "entry_rvol": "سيولة الدخول (RVOL)", "entry_delta_ratio": "نسبة الدلتا عند الدخول",
+        "entry_risk_pct": "مخاطرة الدخول %", "via_wae": "عبر WAE",
+        "via_whale_vol": "عبر سيولة حوت", "data_warn": "تحذير بيانات",
+        "stale": "صفقة قديمة",
+    }
+    _wh_bt_labels = {
+        "entry_date": "تاريخ الدخول", "entry": "سعر الدخول",
+        "exit_date": "تاريخ الخروج", "exit": "سعر الخروج",
+        "reason": "سبب الخروج", "net_pct": "صافي الربح %", "R": "مضاعف المخاطرة (R)",
+    }
 
     try:
         import whale_hunter_screener as whs
@@ -2988,13 +3006,13 @@ if VIEW == "whale":
 
             st.markdown("#### 🚀 إشارات جديدة على آخر شمعة")
             if _wh_new:
-                st.dataframe(pd.DataFrame(_wh_new), width="stretch", hide_index=True)
+                st.dataframe(pd.DataFrame(_wh_new).rename(columns=_wh_col_labels), width="stretch", hide_index=True)
             else:
                 st.info("لا توجد إشارة شراء جديدة مطابقة لشروط V9.1 على آخر شمعة لأي سهم مفحوص.")
 
             st.markdown("#### 📌 صفقات نشطة (داخل صفقة V9.1 لم تخرج بعد — أحدث 60 شمعة)")
             if _wh_act:
-                st.dataframe(pd.DataFrame(_wh_act).sort_values("bars_in_trade", ascending=False), width="stretch", hide_index=True)
+                st.dataframe(pd.DataFrame(_wh_act).sort_values("bars_in_trade", ascending=False).rename(columns=_wh_col_labels), width="stretch", hide_index=True)
             else:
                 st.info("لا توجد صفقات نشطة حديثة.")
 
@@ -3030,7 +3048,7 @@ if VIEW == "whale":
                 _wh_summ = whs.summarize(_wh_bt_sym, _wh_tdf)
                 st.markdown(f"**{_wh_bt_sym}**: {_wh_summ}")
                 if not _wh_tdf.empty:
-                    st.dataframe(_wh_tdf[["entry_date", "entry", "exit_date", "exit", "reason", "net_pct", "R"]].tail(25), width="stretch", hide_index=True)
+                    st.dataframe(_wh_tdf[["entry_date", "entry", "exit_date", "exit", "reason", "net_pct", "R"]].tail(25).rename(columns=_wh_bt_labels), width="stretch", hide_index=True)
                 if _wh_open:
                     st.info(f"صفقة مفتوحة حاليًا: دخول {_wh_open['entry']} بتاريخ {_wh_open['entry_date']} — وقف {_wh_open['sl']:.3f} — TP1 {_wh_open['tp1']:.3f} / TP2 {_wh_open['tp2']:.3f} / TP3 {_wh_open['tp3']:.3f}")
             except Exception as _wh_bt_err:
