@@ -2939,11 +2939,25 @@ if VIEW == "whale":
             _wh_base = os.getcwd()
         _wh_csv_dir = os.path.join(_wh_base, "egx_daily_csv")
         _wh_csv_files = sorted(glob.glob(os.path.join(_wh_csv_dir, "*.csv"))) if os.path.isdir(_wh_csv_dir) else []
+        _wh_names = {}
         try:
             with open(os.path.join(_wh_base, "egx_symbols.json"), encoding="utf-8") as _wh_f:
-                _wh_names = json.load(_wh_f).get("names", {})
+                _wh_names.update(json.load(_wh_f).get("names", {}))
         except Exception:
-            _wh_names = {}
+            pass
+        # Fallbacks so company names never come back blank (egx_symbols.json
+        # is not on the cloud): live TradingView descriptions first, then the
+        # built-in Arabic names dict (wins for known symbols).
+        try:
+            for _wh_s, _wh_q in (raw_egx_tv_map or {}).items():
+                if isinstance(_wh_q, dict) and _wh_q.get("name"):
+                    _wh_names.setdefault(str(_wh_s).upper().replace(".CA", ""), _wh_q["name"])
+        except Exception:
+            pass
+        try:
+            _wh_names.update(EGX_ARABIC_NAMES)
+        except Exception:
+            pass
 
         _wh_options = (["CSV محلي — Investing (egx_daily_csv)"] if _wh_csv_files else []) + ["مباشر Mubasher (مصدر حي لكل الأسهم)"]
         _wh_source = st.radio("مصدر بيانات السكرينر:", _wh_options, horizontal=True)
@@ -2963,6 +2977,8 @@ if VIEW == "whale":
                             continue
                         _wh_scanned += 1
                         _wh_row = whs.screen_row(_wh_sym, _wh_d, _wh_names)
+                        if _wh_row and not _wh_row.get("name"):
+                            _wh_row["name"] = get_friendly_stock_name(_wh_sym)
                         if _wh_row:
                             whs.partition_row(_wh_row, (_wh_new, _wh_act, _wh_exc))
                 elif egxh is None:
@@ -2988,6 +3004,8 @@ if VIEW == "whale":
                             continue
                         _wh_scanned += 1
                         _wh_row = whs.screen_row(_wh_sym, _wh_d, _wh_names)
+                        if _wh_row and not _wh_row.get("name"):
+                            _wh_row["name"] = get_friendly_stock_name(_wh_sym)
                         if _wh_row:
                             whs.partition_row(_wh_row, (_wh_new, _wh_act, _wh_exc))
                     _wh_prog.empty()
