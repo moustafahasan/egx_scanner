@@ -176,7 +176,7 @@ div[data-testid="stSegmentedControl"] button, div[data-testid="stButtonGroup"] b
 div[data-testid="stSegmentedControl"]{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--border2);border-radius:999px;padding:5px;box-shadow:var(--shadow)}
 /* KPI */
 .cc-kpi{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--border2);border-radius:18px;padding:16px 18px;min-height:124px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);transition:border-color .18s ease,box-shadow .18s ease}
-.cc-kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.cc-kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75}
 .cc-kpi:hover{border-color:var(--accent);box-shadow:0 16px 34px var(--glow)}
 .cc-kpi-l{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.3px}.cc-kpi-v{font-family:var(--mono);font-size:30px;font-weight:700;margin:3px 0;line-height:1.25;font-variant-numeric:tabular-nums}
 .cc-kpi-s{font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -184,7 +184,7 @@ div[data-testid="stSegmentedControl"]{background:linear-gradient(180deg,var(--su
 .gauge{filter:drop-shadow(0 6px 14px var(--glow))}
 .gauge-num{font-family:var(--mono);font-size:22px;font-weight:700;fill:var(--text)}
 .sec-t{font-size:16px;color:var(--text);font-weight:900;margin:14px 2px 10px;display:flex;align-items:center;gap:9px}
-.sec-t::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));flex:none}
+.sec-t::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));flex:none}
 /* feed */
 .feed{max-height:560px;overflow:auto;padding-inline-end:4px}
 .ev{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin-bottom:9px;font-size:13.5px;line-height:1.6;animation:fadeIn .35s ease;box-shadow:0 6px 16px rgba(0,0,0,.08)}
@@ -202,7 +202,7 @@ div[data-testid="stSegmentedControl"]{background:linear-gradient(180deg,var(--su
 .pos-f{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.pos-s{font-size:12px;margin-top:4px}
 /* opportunity cards */
 .opp{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--border2);border-radius:20px;padding:20px 20px 14px;box-shadow:var(--shadow);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.opp::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold))}
+.opp::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
 .opp:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 22px 44px var(--glow)}
 .opp-top{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-bg),0 20px 44px var(--glow)}
 .opp-h{display:flex;justify-content:space-between;align-items:flex-start}

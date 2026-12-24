@@ -82,8 +82,8 @@ hr {{ border-color: var(--border) !important; }}
   box-shadow: var(--shadow), 0 0 0 1px var(--gold-bg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
 }}
 .hero-banner::before {{
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
 }}
 .hero-banner::after {{
   content: ""; position: absolute; inset-inline-end: -60px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
@@ -135,7 +135,7 @@ hr {{ border-color: var(--border) !important; }}
   border-radius: var(--radius); padding: 20px 18px 18px; text-align: center;
   transition: border-color .18s ease, box-shadow .18s ease;
 }}
-.kpi-card::before {{ content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }}
+.kpi-card::before {{ content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .8; }}
 .kpi-card:hover {{ border-color: var(--accent); box-shadow: 0 14px 32px var(--glow); }}
 .kpi-label {{ font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 700; letter-spacing: .3px; }}
 .kpi-val {{ font-family: var(--mono); font-size: 27px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.25; }}
@@ -207,6 +207,8 @@ label, label p, [data-testid="stWidgetLabel"] p {{ color: var(--text) !important
 [data-testid="stMetricValue"] {{ font-family: var(--mono); font-size: 30px !important; font-weight: 700; font-variant-numeric: tabular-nums; }}
 [data-testid="stMetricLabel"] {{ font-weight: 700; }}
 [data-testid="stSidebar"] {{ background: var(--surface) !important; border-left: 1px solid var(--border); }}
+[data-testid="stSidebarNavLink"] {{ border-radius: 10px; font-weight: 700; }}
+[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: var(--gold-bg) !important; color: var(--gold) !important; box-shadow: inset 0 0 0 1px var(--gold); }}
 @media (max-width: 760px) {{
   .hero-title {{ font-size: 20px; }} .kpi-val {{ font-size: 17px; }} .block-container {{ padding-left: .8rem; padding-right: .8rem; }}
 }}
