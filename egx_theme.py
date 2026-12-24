@@ -6,23 +6,23 @@ EGX Whale Hunter — نظام التصميم (V11.5)
 import copy
 
 PALETTES = {
-    "dark": {  # Terminal: كحلي عميق + سيان، أرقام mono
-        "bg": "#060A13", "bg2": "#0A1120", "surface": "#0D1526", "surface2": "#121C30",
-        "border": "#1C2940", "border2": "#2A3A57", "text": "#E7EEF8", "muted": "#8496B0",
-        "accent": "#22D3EE", "accent2": "#818CF8", "on_accent": "#04111A",
-        "up": "#34D399", "down": "#FB7185", "gold": "#FBBF24",
-        "up_bg": "rgba(52,211,153,.12)", "down_bg": "rgba(251,113,133,.12)", "gold_bg": "rgba(251,191,36,.12)",
-        "glow": "rgba(34,211,238,.16)", "grid": "rgba(148,163,184,.045)",
-        "shadow": "0 6px 20px rgba(0,0,0,.28)", "plotly_base": "plotly_dark",
+    "dark": {  # Luxury Terminal: أسود مزرقّ عميق + ذهبي شامبين، أرقام mono
+        "bg": "#05070D", "bg2": "#090D16", "surface": "#0C1220", "surface2": "#111A2E",
+        "border": "#1E2A44", "border2": "#2E405F", "text": "#F2F5FB", "muted": "#9AA9C4",
+        "accent": "#E3B341", "accent2": "#F6D57A", "on_accent": "#1A1405",
+        "up": "#34D399", "down": "#FB7185", "gold": "#E3B341",
+        "up_bg": "rgba(52,211,153,.12)", "down_bg": "rgba(251,113,133,.12)", "gold_bg": "rgba(227,179,65,.14)",
+        "glow": "rgba(227,179,65,.18)", "grid": "rgba(148,163,184,.05)",
+        "shadow": "0 18px 42px rgba(0,0,0,.5)", "plotly_base": "plotly_dark",
     },
-    "light": {  # Fintech: أبيض نظيف + نيلي
-        "bg": "#F4F6FB", "bg2": "#EAEFF8", "surface": "#FFFFFF", "surface2": "#F6F8FC",
-        "border": "#E3E8F0", "border2": "#CBD5E1", "text": "#0B1220", "muted": "#5B6B82",
-        "accent": "#4F46E5", "accent2": "#0891B2", "on_accent": "#FFFFFF",
+    "light": {  # Porcelain Private: بورسلين بارد + كحلي ملكي + برونزي
+        "bg": "#EEF1F6", "bg2": "#E4EAF3", "surface": "#FFFFFF", "surface2": "#F7F9FC",
+        "border": "#D9E1EE", "border2": "#B9C4D8", "text": "#0A1322", "muted": "#52637C",
+        "accent": "#1E3A8A", "accent2": "#B45309", "on_accent": "#FFFFFF",
         "up": "#047857", "down": "#DC2626", "gold": "#B45309",
         "up_bg": "#ECFDF5", "down_bg": "#FEF2F2", "gold_bg": "#FFFBEB",
-        "glow": "rgba(79,70,229,.10)", "grid": "rgba(15,23,42,.035)",
-        "shadow": "0 4px 14px rgba(15,23,42,.05)", "plotly_base": "plotly_white",
+        "glow": "rgba(30,58,138,.12)", "grid": "rgba(15,23,42,.035)",
+        "shadow": "0 12px 32px rgba(10,19,34,.09)", "plotly_base": "plotly_white",
     },
 }
 
@@ -44,20 +44,23 @@ def build_css(mode: str) -> str:
 @import url('{FONT_URL}');
 :root {{
 {v}
-  --radius: 14px; --mono: 'IBM Plex Mono', 'Cairo', ui-monospace, monospace;
+  --radius: 18px; --mono: 'IBM Plex Mono', 'Cairo', ui-monospace, monospace;
 }}
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea, select {{ font-family: 'Cairo', sans-serif !important; }}
 
 /* ---------- الخلفية ---------- */
 .stApp, [data-testid="stAppViewContainer"] {{
   background:
-    radial-gradient(1100px 520px at 100% -10%, var(--glow), transparent 60%),
-    radial-gradient(900px 480px at -10% 0%, {"rgba(129,140,248,.10)" if dark else "rgba(8,145,178,.07)"}, transparent 55%),
+    radial-gradient(1200px 560px at 100% -10%, var(--glow), transparent 62%),
+    radial-gradient(900px 520px at -10% 10%, {"rgba(227,179,65,.07)" if dark else "rgba(180,83,9,.06)"}, transparent 55%),
+    radial-gradient(1000px 700px at 50% 115%, {"rgba(30,58,138,.10)" if dark else "rgba(30,58,138,.05)"}, transparent 60%),
     {grid_bg}var(--bg) !important;
   color: var(--text) !important;
 }}
 [data-testid="stHeader"] {{ background: transparent !important; }}
-.block-container {{ direction: rtl; text-align: right; padding-top: 1rem; padding-bottom: 3rem; max-width: 1480px; line-height: 1.65; }}
+.block-container {{ direction: rtl; text-align: right; padding-top: 1.4rem; padding-bottom: 3.5rem; max-width: 1560px; line-height: 1.7; }}
+h1 {{ font-size: 34px !important; font-weight: 900 !important; line-height: 1.3; }}
+h2 {{ font-size: 26px !important; font-weight: 800 !important; line-height: 1.35; }}
 .stApp p, .stApp li, .stApp span, .stApp label, .stMarkdown, h1, h2, h3, h4, h5, h6 {{ color: var(--text); }}
 h1, h2, h3, h4, h5 {{ text-wrap: balance; }}
 h3, h4, h5 {{ font-weight: 800 !important; letter-spacing: .2px; margin-top: 1.1rem; margin-bottom: .45rem; }}
@@ -74,28 +77,33 @@ hr {{ border-color: var(--border) !important; }}
 /* ---------- الهيدر ---------- */
 .hero-banner {{
   position: relative; overflow: hidden;
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
-  border: 1px solid var(--border); border-radius: 16px; padding: 18px 24px; margin-bottom: 12px;
-  box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 58%, var(--bg2) 100%);
+  border: 1px solid var(--border2); border-radius: 20px; padding: 26px 30px; margin-bottom: 16px;
+  box-shadow: var(--shadow), 0 0 0 1px var(--gold-bg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
 }}
 .hero-banner::before {{
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
 }}
-.hero-title {{ font-size: 26px; font-weight: 900; color: var(--text); letter-spacing: .4px; line-height: 1.25; }}
+.hero-banner::after {{
+  content: ""; position: absolute; inset-inline-end: -60px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 65%); pointer-events: none;
+}}
+.hero-title {{ font-size: 34px; font-weight: 900; color: var(--text); letter-spacing: .2px; line-height: 1.3; }}
 .hero-accent {{ color: var(--accent); font-weight: 900; }}
-.hero-ver {{ font-family: var(--mono); font-size: 12px; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; vertical-align: middle; margin-right: 6px; }}
-.hero-sub {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
+.hero-ver {{ font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 999px; padding: 3px 12px; vertical-align: middle; margin-right: 8px; }}
+.hero-sub {{ font-size: 14.5px; color: var(--muted); margin-top: 6px; line-height: 1.7; }}
 .session-pill {{
-  display: inline-flex; align-items: center; gap: 8px; background: var(--surface2);
-  border: 1px solid var(--border2); color: var(--text); padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 9px; background: var(--surface2);
+  border: 1px solid var(--gold); color: var(--text); padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 14px;
+  box-shadow: 0 8px 22px var(--glow);
 }}
 .session-pill::before {{ content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 0 var(--up); animation: pulse 1.8s infinite; }}
 @keyframes pulse {{ 0% {{ box-shadow: 0 0 0 0 rgba(52,211,153,.55); }} 70% {{ box-shadow: 0 0 0 9px rgba(52,211,153,0); }} 100% {{ box-shadow: 0 0 0 0 rgba(52,211,153,0); }} }}
 
 /* ---------- شريط الأسعار ---------- */
-.ticker {{ direction: ltr; overflow: hidden; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; margin-bottom: 14px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }}
-.ticker-track {{ display: inline-flex; gap: 28px; padding: 9px 0; white-space: nowrap; animation: marquee 60s linear infinite; direction: ltr; }}
+.ticker {{ direction: ltr; overflow: hidden; border: 1px solid var(--border2); background: linear-gradient(90deg, var(--surface), var(--surface2), var(--surface)); border-radius: 14px; margin-bottom: 16px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); box-shadow: var(--shadow); }}
+.ticker-track {{ display: inline-flex; gap: 32px; padding: 12px 0; white-space: nowrap; animation: marquee 60s linear infinite; direction: ltr; }}
 .ticker:hover .ticker-track {{ animation-play-state: paused; }}
 .tk {{ font-family: var(--mono); font-size: 13px; color: var(--muted); }}
 .tk b {{ color: var(--text); margin-right: 6px; font-weight: 700; }}
@@ -104,12 +112,12 @@ hr {{ border-color: var(--border) !important; }}
 
 /* ---------- التبويبات ---------- */
 .stTabs [data-baseweb="tab-list"], .stTabs [role="tablist"] {{
-  gap: 6px; background: var(--surface); padding: 6px; border-radius: 14px; border: 1px solid var(--border);
+  gap: 6px; background: linear-gradient(180deg, var(--surface), var(--surface2)); padding: 8px; border-radius: 18px; border: 1px solid var(--border2);
   flex-wrap: wrap; box-shadow: var(--shadow);
 }}
 .stTabs [data-baseweb="tab"], .stTabs [data-testid="stTab"] {{
-  height: 40px; background: transparent; border-radius: 10px; color: var(--muted) !important;
-  font-weight: 700; font-size: 14px; padding: 0 14px; border: 1px solid transparent !important; box-shadow: none; transition: all .18s ease;
+  height: 44px; background: transparent; border-radius: 12px; color: var(--muted) !important;
+  font-weight: 700; font-size: 15px; padding: 0 16px; border: 1px solid transparent !important; box-shadow: none; transition: all .18s ease;
 }}
 .stTabs [data-testid="stTab"]::after, .stTabs [data-testid="stTab"]::before {{ display: none !important; }}
 .stTabs > div:first-child {{ border: none !important; box-shadow: none !important; }}
@@ -117,40 +125,41 @@ hr {{ border-color: var(--border) !important; }}
 .stTabs [data-baseweb="tab"]:hover, .stTabs [data-testid="stTab"]:hover {{ background: var(--surface2); color: var(--text) !important; border-color: var(--border); }}
 .stTabs [aria-selected="true"], .stTabs [data-testid="stTab"][data-selected="true"] {{
   background: linear-gradient(135deg, var(--accent), var(--accent2)) !important; color: var(--on-accent) !important;
-  border-color: transparent !important; box-shadow: 0 6px 18px var(--glow) !important;
+  border-color: transparent !important; box-shadow: 0 10px 24px var(--glow) !important; font-weight: 800;
 }}
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {{ display: none; }}
 
 /* ---------- البطاقات ---------- */
 .kpi-card {{
-  position: relative; background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px 16px; text-align: center;
-  transition: border-color .18s ease;
+  position: relative; overflow: hidden; background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 20px 18px 18px; text-align: center;
+  transition: border-color .18s ease, box-shadow .18s ease;
 }}
-.kpi-card:hover {{ border-color: var(--accent); }}
-.kpi-label {{ font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }}
-.kpi-val {{ font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }}
+.kpi-card::before {{ content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }}
+.kpi-card:hover {{ border-color: var(--accent); box-shadow: 0 14px 32px var(--glow); }}
+.kpi-label {{ font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 700; letter-spacing: .3px; }}
+.kpi-val {{ font-family: var(--mono); font-size: 27px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.25; }}
 .pro-card {{
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px;
+  background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow);
 }}
 .top-card {{
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border);
-  border-radius: 16px; padding: 16px; margin-bottom: 10px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border2);
+  border-radius: 18px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }}
-.top-card:hover {{ border-color: var(--accent); box-shadow: 0 10px 26px var(--glow); }}
+.top-card:hover {{ transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 38px var(--glow); }}
 .top-card-gold {{ border: 1px solid var(--gold); box-shadow: 0 0 0 1px var(--gold-bg), 0 10px 30px var(--gold-bg); }}
 .top-card-strip {{ display: flex; justify-content: space-between; background: var(--bg2); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-family: var(--mono); }}
 .stock-header-strip {{
-  background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border2);
-  border-radius: var(--radius); padding: 14px 20px; margin-bottom: 14px;
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow);
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 65%, var(--bg2) 100%); border: 1px solid var(--gold);
+  border-radius: 18px; padding: 18px 24px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; box-shadow: var(--shadow), 0 0 0 1px var(--gold-bg);
 }}
-.news-item {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin-bottom: 8px; transition: border-color .18s; }}
-.news-item:hover {{ border-color: var(--accent); }}
+.news-item {{ background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border2); border-radius: 16px; padding: 15px 18px; margin-bottom: 10px; transition: border-color .18s, box-shadow .18s; }}
+.news-item:hover {{ border-color: var(--accent); box-shadow: 0 10px 24px var(--glow); }}
 
 /* ---------- الشارات والتنبيهات ---------- */
-.badge-bull, .badge-bear, .badge-warn {{ padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }}
+.badge-bull, .badge-bear, .badge-warn {{ padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; letter-spacing: .2px; }}
 .badge-bull {{ background: var(--up-bg); color: var(--up); border: 1px solid var(--up); }}
 .badge-bear {{ background: var(--down-bg); color: var(--down); border: 1px solid var(--down); }}
 .badge-warn {{ background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); }}
@@ -166,34 +175,37 @@ hr {{ border-color: var(--border) !important; }}
 
 /* ---------- عناصر Streamlit ---------- */
 div[data-baseweb="input"], div[data-baseweb="base-input"], div[data-baseweb="select"] > div, div[data-baseweb="textarea"], input, textarea {{
-  background-color: var(--surface) !important; color: var(--text) !important; border-color: var(--border2) !important; border-radius: 10px !important;
+  background-color: var(--surface) !important; color: var(--text) !important; border-color: var(--border2) !important; border-radius: 12px !important;
 }}
+div[data-baseweb="input"] input, div[data-baseweb="base-input"], input {{ min-height: 44px; font-size: 15px !important; }}
 input::placeholder, textarea::placeholder {{ color: var(--muted) !important; }}
 ul[data-baseweb="menu"], div[data-baseweb="popover"] > div {{ background: var(--surface) !important; color: var(--text) !important; }}
 button[data-testid="stNumberInputStepDown"], button[data-testid="stNumberInputStepUp"] {{ background: var(--surface2) !important; color: var(--text) !important; }}
 label, label p, [data-testid="stWidgetLabel"] p {{ color: var(--text) !important; font-weight: 600 !important; }}
 .stButton > button, .stDownloadButton > button, .stLinkButton > a, [data-testid="stFormSubmitButton"] > button {{
-  background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border2) !important;
-  border-radius: 11px !important; font-weight: 700 !important; transition: all .18s ease;
+  background: linear-gradient(180deg, var(--surface), var(--surface2)) !important; color: var(--text) !important; border: 1px solid var(--border2) !important;
+  border-radius: 12px !important; font-weight: 800 !important; font-size: 15px !important; padding: .6rem 1.15rem !important; min-height: 44px;
+  transition: all .18s ease; box-shadow: 0 6px 16px rgba(0,0,0,.12);
 }}
 .stButton > button:hover, .stDownloadButton > button:hover, .stLinkButton > a:hover, [data-testid="stFormSubmitButton"] > button:hover {{
-  border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-1px);
+  border-color: var(--accent) !important; color: var(--accent) !important; transform: translateY(-1px); box-shadow: 0 12px 26px var(--glow);
 }}
 .stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {{
   background: linear-gradient(135deg, var(--accent), var(--accent2)) !important; color: var(--on-accent) !important;
-  border: none !important; box-shadow: 0 6px 18px var(--glow);
+  border: none !important; box-shadow: 0 12px 28px var(--glow); letter-spacing: .2px;
 }}
-.stButton > button[kind="primary"]:hover {{ filter: brightness(1.08); color: var(--on-accent) !important; }}
+.stButton > button[kind="primary"]:hover {{ filter: brightness(1.08); color: var(--on-accent) !important; transform: translateY(-1px); }}
 [data-testid="stExpander"] details, [data-testid="stFileUploaderDropzone"], [data-testid="stForm"] {{
   background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important;
 }}
 [data-testid="stExpander"] summary:hover {{ color: var(--accent) !important; }}
 [data-testid="stDataFrame"], [data-testid="stDataEditor"], [data-testid="stPlotlyChart"] {{
-  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  border: 1px solid var(--border2); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, var(--surface), var(--surface2)); box-shadow: var(--shadow);
 }}
-[data-testid="stPlotlyChart"] {{ padding: 6px; }}
-[data-testid="stAlert"] {{ border-radius: 12px !important; }}
-[data-testid="stMetricValue"] {{ font-family: var(--mono); }}
+[data-testid="stPlotlyChart"] {{ padding: 10px; }}
+[data-testid="stAlert"] {{ border-radius: 14px !important; }}
+[data-testid="stMetricValue"] {{ font-family: var(--mono); font-size: 30px !important; font-weight: 700; font-variant-numeric: tabular-nums; }}
+[data-testid="stMetricLabel"] {{ font-weight: 700; }}
 [data-testid="stSidebar"] {{ background: var(--surface) !important; border-left: 1px solid var(--border); }}
 @media (max-width: 760px) {{
   .hero-title {{ font-size: 20px; }} .kpi-val {{ font-size: 17px; }} .block-container {{ padding-left: .8rem; padding-right: .8rem; }}
