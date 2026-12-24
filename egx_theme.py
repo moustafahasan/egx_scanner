@@ -13,7 +13,7 @@ PALETTES = {
         "up": "#34D399", "down": "#FB7185", "gold": "#FBBF24",
         "up_bg": "rgba(52,211,153,.12)", "down_bg": "rgba(251,113,133,.12)", "gold_bg": "rgba(251,191,36,.12)",
         "glow": "rgba(34,211,238,.16)", "grid": "rgba(148,163,184,.045)",
-        "shadow": "0 10px 30px rgba(0,0,0,.45)", "plotly_base": "plotly_dark",
+        "shadow": "0 6px 20px rgba(0,0,0,.28)", "plotly_base": "plotly_dark",
     },
     "light": {  # Fintech: أبيض نظيف + نيلي
         "bg": "#F4F6FB", "bg2": "#EAEFF8", "surface": "#FFFFFF", "surface2": "#F6F8FC",
@@ -22,7 +22,7 @@ PALETTES = {
         "up": "#047857", "down": "#DC2626", "gold": "#B45309",
         "up_bg": "#ECFDF5", "down_bg": "#FEF2F2", "gold_bg": "#FFFBEB",
         "glow": "rgba(79,70,229,.10)", "grid": "rgba(15,23,42,.035)",
-        "shadow": "0 8px 24px rgba(15,23,42,.07)", "plotly_base": "plotly_white",
+        "shadow": "0 4px 14px rgba(15,23,42,.05)", "plotly_base": "plotly_white",
     },
 }
 
@@ -57,21 +57,25 @@ html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea, select
   color: var(--text) !important;
 }}
 [data-testid="stHeader"] {{ background: transparent !important; }}
-.block-container {{ direction: rtl; text-align: right; padding-top: 1rem; padding-bottom: 3rem; max-width: 1480px; }}
+.block-container {{ direction: rtl; text-align: right; padding-top: 1rem; padding-bottom: 3rem; max-width: 1480px; line-height: 1.65; }}
 .stApp p, .stApp li, .stApp span, .stApp label, .stMarkdown, h1, h2, h3, h4, h5, h6 {{ color: var(--text); }}
-h3, h4, h5 {{ font-weight: 800 !important; letter-spacing: .2px; }}
+h1, h2, h3, h4, h5 {{ text-wrap: balance; }}
+h3, h4, h5 {{ font-weight: 800 !important; letter-spacing: .2px; margin-top: 1.1rem; margin-bottom: .45rem; }}
+input, textarea {{ caret-color: var(--accent); }}
+:focus-visible {{ outline: 2px solid var(--accent) !important; outline-offset: 2px !important; border-radius: 8px; }}
 [data-testid="stCaptionContainer"], .stCaption, small {{ color: var(--muted) !important; }}
 hr {{ border-color: var(--border) !important; }}
 ::selection {{ background: var(--accent); color: var(--on-accent); }}
 ::-webkit-scrollbar {{ width: 10px; height: 10px; }}
 ::-webkit-scrollbar-thumb {{ background: var(--border2); border-radius: 10px; border: 2px solid var(--bg); }}
+::-webkit-scrollbar-thumb:hover {{ background: var(--muted); }}
 ::-webkit-scrollbar-track {{ background: transparent; }}
 
 /* ---------- الهيدر ---------- */
 .hero-banner {{
   position: relative; overflow: hidden;
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
-  border: 1px solid var(--border); border-radius: 18px; padding: 18px 24px; margin-bottom: 12px;
+  border: 1px solid var(--border); border-radius: 16px; padding: 18px 24px; margin-bottom: 12px;
   box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
 }}
 .hero-banner::before {{
@@ -79,7 +83,7 @@ hr {{ border-color: var(--border) !important; }}
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
 }}
 .hero-title {{ font-size: 26px; font-weight: 900; color: var(--text); letter-spacing: .4px; line-height: 1.25; }}
-.hero-accent {{ background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }}
+.hero-accent {{ color: var(--accent); font-weight: 900; }}
 .hero-ver {{ font-family: var(--mono); font-size: 12px; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; vertical-align: middle; margin-right: 6px; }}
 .hero-sub {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
 .session-pill {{
@@ -96,7 +100,7 @@ hr {{ border-color: var(--border) !important; }}
 .tk {{ font-family: var(--mono); font-size: 13px; color: var(--muted); }}
 .tk b {{ color: var(--text); margin-right: 6px; font-weight: 700; }}
 @keyframes marquee {{ from {{ transform: translateX(0); }} to {{ transform: translateX(-50%); }} }}
-@media (prefers-reduced-motion: reduce) {{ .ticker-track, .session-pill::before {{ animation: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .ticker-track, .session-pill::before, .alert-box-success, .alert-box-warn, .alert-box-danger {{ animation: none; }} .kpi-card, .top-card, .stButton > button, .stDownloadButton > button {{ transition: none; }} .kpi-card:hover, .top-card:hover {{ transform: none; }} }}
 
 /* ---------- التبويبات ---------- */
 .stTabs [data-baseweb="tab-list"], .stTabs [role="tablist"] {{
@@ -119,27 +123,27 @@ hr {{ border-color: var(--border) !important; }}
 
 /* ---------- البطاقات ---------- */
 .kpi-card {{
-  position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent);
-  border-radius: var(--radius); padding: 14px 16px; text-align: center; box-shadow: var(--shadow);
-  transition: transform .18s ease, border-color .18s ease;
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; text-align: center;
+  transition: border-color .18s ease;
 }}
-.kpi-card:hover {{ transform: translateY(-2px); border-color: var(--border2); }}
+.kpi-card:hover {{ border-color: var(--accent); }}
 .kpi-label {{ font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }}
 .kpi-val {{ font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }}
 .pro-card {{
-  background: var(--surface); border: 1px solid var(--border); border-right: 4px solid var(--accent);
-  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px;
 }}
 .top-card {{
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border);
   border-radius: 16px; padding: 16px; margin-bottom: 10px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
 }}
-.top-card:hover {{ transform: translateY(-3px); box-shadow: 0 14px 34px var(--glow); }}
+.top-card:hover {{ border-color: var(--accent); box-shadow: 0 10px 26px var(--glow); }}
 .top-card-gold {{ border: 1px solid var(--gold); box-shadow: 0 0 0 1px var(--gold-bg), 0 10px 30px var(--gold-bg); }}
 .top-card-strip {{ display: flex; justify-content: space-between; background: var(--bg2); padding: 8px 10px; border-radius: 10px; font-size: 12px; font-family: var(--mono); }}
 .stock-header-strip {{
-  background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border);
-  border-right: 5px solid var(--gold); border-radius: var(--radius); padding: 14px 20px; margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 14px 20px; margin-bottom: 14px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow);
 }}
 .news-item {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px; margin-bottom: 8px; transition: border-color .18s; }}
@@ -151,9 +155,9 @@ hr {{ border-color: var(--border) !important; }}
 .badge-bear {{ background: var(--down-bg); color: var(--down); border: 1px solid var(--down); }}
 .badge-warn {{ background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); }}
 .alert-box-success, .alert-box-warn, .alert-box-danger {{ border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; color: var(--text); animation: fadeIn .35s ease; border: 1px solid var(--border); }}
-.alert-box-success {{ background: var(--up-bg); border-right: 5px solid var(--up); }}
-.alert-box-warn {{ background: var(--gold-bg); border-right: 5px solid var(--gold); }}
-.alert-box-danger {{ background: var(--down-bg); border-right: 5px solid var(--down); }}
+.alert-box-success {{ background: var(--up-bg); border-color: var(--up); }}
+.alert-box-warn {{ background: var(--gold-bg); border-color: var(--gold); }}
+.alert-box-danger {{ background: var(--down-bg); border-color: var(--down); }}
 @keyframes fadeIn {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: none; }} }}
 
 .txt-green {{ color: var(--up) !important; }} .txt-red {{ color: var(--down) !important; }} .txt-gold {{ color: var(--gold) !important; }}
